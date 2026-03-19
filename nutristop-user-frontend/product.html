@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title id="product-title">Product Details - NutriStop</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+     <script src="config.js"></script>
+     <style>
+    /* Global Product Page Resets */
+    #product-page {
+        background-color: #f4f7f4;
+        font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+        margin: 0;
+        padding: 0;
+    }
+
+    #product-container {
+        max-width: 1100px;
+        margin: 40px auto;
+        background: #ffffff;
+        padding: 30px;
+        border-radius: 20px;
+        box-shadow: 0 15px 40px rgba(0,0,0,0.06);
+    }
+
+    .product-details {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 50px;
+        align-items: start;
+    }
+
+    /* --- Image Slider Styling --- */
+    .product-gallery {
+        position: relative;
+        overflow: hidden;
+        border-radius: 15px;
+    }
+
+    .slider-wrapper {
+        display: flex;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        scroll-behavior: smooth;
+        -ms-overflow-style: none; /* Hide scrollbar */
+        scrollbar-width: none; 
+    }
+
+    .slider-wrapper::-webkit-scrollbar { display: none; }
+
+    .slider-wrapper img {
+        width: 100%;
+        flex-shrink: 0;
+        aspect-ratio: 1/1;
+        object-fit: cover;
+        scroll-snap-align: start;
+        background: #f9f9f9;
+    }
+
+    .slider-nav {
+        display: flex;
+        justify-content: center;
+        gap: 10px;
+        margin-top: 15px;
+    }
+
+    .slider-nav a {
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        background: #ccc;
+        text-decoration: none;
+    }
+
+    .slider-nav a:hover { background: #388E3C; }
+
+    /* --- Product Info & Typography --- */
+    #product-name {
+        font-size: 2.2rem;
+        font-weight: 800;
+        color: #1a1a1a;
+        margin-bottom: 5px;
+    }
+
+    #product-short-desc {
+        color: #666;
+        font-size: 1.1rem;
+        margin-bottom: 20px;
+        display: block;
+    }
+
+    .price {
+        font-size: 2rem;
+        font-weight: 700;
+        color: #388E3C;
+        margin-bottom: 25px;
+    }
+
+    /* --- Compact Pill Quantity Selector --- */
+
+    .qty-selector {
+        display: inline-flex;
+        align-items: center;
+        background: #f1f3f1;
+        border-radius: 50px;
+        padding: 4px;
+        margin-bottom: 25px;
+        border: 1px solid #e0e0e0;
+        width: 140px;
+    }
+
+    .qty-selector button {
+        display: flex;
+    
+    /* Step 2: Center horizontally and vertically */
+    align-items: center;      /* Vertical centering */
+    justify-content: center;
+        width: 32px;
+        height: 32px;
+        border-radius: 50%;
+        border: none;
+        background: white;
+        color: #388E3C;
+        font-weight: bold;
+        cursor: pointer;
+        box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    }
+
+    #qty-input {
+        width: 40px;
+        border: none;
+        background: transparent;
+        text-align: center;
+        font-weight: 700;
+        outline: none;
+    }
+
+    /* --- Buttons --- */
+    .product-actions-row {
+        display: flex;
+        gap: 12px;
+        margin-bottom: 40px;
+    }
+
+    .add-to-cart-btn {
+        flex: 1;
+        background: #388E3C;
+        color: white;
+        border: none;
+        padding: 15px;
+        border-radius: 10px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+    .add-to-cart-btn:hover { background: #2e7d32; transform: translateY(-2px); }
+
+    .product-wishlist-btn {
+        width: 55px;
+        background: white;
+        border: 1px solid #e0e0e0;
+        border-radius: 10px;
+        color: #388E3C;
+        cursor: pointer;
+    }
+
+    /* --- Ingredients & Benefits Tabs Styling --- */
+    .tabs-nav {
+        display: flex;
+        gap: 20px;
+        border-bottom: 2px solid #eee;
+        margin-bottom: 20px;
+        overflow-x: auto;
+    }
+
+    .tab-btn {
+        padding: 10px 0;
+        background: none;
+        border: none;
+        font-weight: 600;
+        color: #888;
+        cursor: pointer;
+        white-space: nowrap;
+        border-bottom: 3px solid transparent;
+    }
+
+    .tab-btn.active {
+        color: #388E3C;
+        border-bottom-color: #388E3C;
+    }
+
+    .tab-content {
+        font-size: 0.95rem;
+        line-height: 1.6;
+        color: #444;
+        animation: fadeIn 0.4s ease;
+    }
+
+    /* Rich content styling for lists inside tabs */
+    .tab-content ul {
+        list-style: none;
+        padding: 0;
+    }
+
+    .tab-content ul li {
+        margin-bottom: 10px;
+        padding-left: 25px;
+        position: relative;
+    }
+
+    .tab-content ul li::before {
+        content: '✔';
+        position: absolute;
+        left: 0;
+        color: #388E3C;
+        font-weight: bold;
+    }
+
+    @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(10px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 768px) {
+        .product-details { grid-template-columns: 1fr; }
+        #product-container { padding: 20px; margin: 0; border-radius: 0; }
+    }
+</style>
+</head>
+<body id="product-page">
+
+    <header class="main-header">
+        <div class="container header-content">
+            <div class="logo">
+                <a href="index.html">
+                <img src="assets/logo.jpeg" alt="NutriStop Logo" class="logo-img"> 
+                NutriStop
+            </a>
+            </div>
+            <nav class="main-nav">
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="shop.html" class="active">Shop</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="blog.html">Blog</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </nav>
+            <div class="nav-icons">
+    <a href="login.html" class="user-icon" id="login-link">👤 Login</a>
+    
+    <div class="user-menu-wrapper" id="user-account-wrapper" style="display: none; position: relative;">
+        <a href="#" class="user-icon" id="user-account">
+            👤 <span id="username-display"></span>
+        </a>
+    </div>
+
+    <a href="cart.html" class="cart-icon">
+        <i class="fas fa-shopping-cart"></i> <span class="cart-count">0</span>
+    </a>
+</div>
+        </div>
+    </header>
+
+    <main>
+        <div class="container" id="product-container">
+            <section class="product-details">
+                <div class="product-gallery">
+    <div class="slider-wrapper" id="slider">
+        <img src="assets/amlajuice.JPG" id="slide-1" alt="Amla Juice View 1">
+        <img src="images/amla-juice_alt1.jpg" id="slide-2" alt="Amla Juice View 2">
+    </div>
+    <div class="slider-nav">
+        <a href="#slide-1"></a>
+        <a href="#slide-2"></a>
+    </div>
+</div>
+
+                <div class="product-info">
+                    <h1 id="product-name">Amla Immunity Boost Juice</h1>
+                    <p id="product-short-desc" style="font-style: italic;">Concentrated amla juice for daily wellness.</p>
+                    <div class="price" id="product-price">₹299.00</div>
+
+                    <div class="qty-selector">
+    <button id="qty-minus" class="btn btn-secondary">-</button>
+    <input type="number" id="qty-input" value="1" min="1">
+    <button id="qty-plus" class="btn btn-secondary">+</button>
+</div>
+
+                    <div class="product-actions-row" style="display: flex; gap: 10px; margin-bottom: 20px;">
+    <button class="btn btn-primary add-to-cart-btn" id="main-add-to-cart" style="flex: 1; margin-bottom: 0;">
+        Add to Cart
+    </button>
+    
+    <button class="product-wishlist-btn" id="main-wishlist-btn" title="Add to Wishlist">
+        <i class="far fa-heart"></i>
+    </button>
+</div>
+                    
+                    <div class="details-tabs">
+                        <nav class="tabs-nav">
+                            <button id="ingredients-tab-btn" class="tab-btn">Ingredients</button>
+                            <button id="benefits-tab-btn" class="tab-btn">Benefits</button>
+                            <button id="howToUse-tab-btn" class="tab-btn">How to Use</button>
+                            <button id="storage-tab-btn" class="tab-btn">Storage</button>
+                        </nav>
+                        <div id="ingredients-content" class="tab-content"></div>
+                        <div id="benefits-content" class="tab-content" style="display: none;"></div>
+                        <div id="howToUse-content" class="tab-content" style="display: none;"></div>
+                        <div id="storage-content" class="tab-content" style="display: none;"></div>
+                    </div>
+                </div>
+            </section>
+
+            <hr style="margin-top: 50px; border-color: #eee;">
+
+            
+        </div>
+    </main>
+
+    <footer class="main-footer">
+        <div class="container footer-bottom">
+            <p>&copy; 2025 NutriStop. All rights reserved.| Design and developed by <a href="https://indzone.in/"><b>Indzone.</b></a></p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script src="product-detail.js"></script>
+    
+</body>
+</html>

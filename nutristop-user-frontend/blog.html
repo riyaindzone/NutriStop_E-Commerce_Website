@@ -1,0 +1,862 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wellness Blog - NutriStop</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+     <script src="config.js"></script>
+    <style>
+        :root {
+            --color-light-green: #C8E6C9;
+            --color-pastel-green: #A5D6A7;
+            --color-dark-green: #388E3C;
+            --color-white: #FFFFFF;
+            --color-text-dark: #333333;
+            --color-shadow: rgba(0, 0, 0, 0.1);
+            --border-radius-base: 8px;
+            --transition-speed: 0.3s;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            line-height: 1.6;
+            color: var(--color-text-dark);
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+        }
+
+        .main-header {
+            background-color: var(--color-white);
+            box-shadow: 0 2px 8px var(--color-shadow);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 20px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .logo a {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--color-dark-green);
+            text-transform: uppercase;
+            text-decoration: none;
+            letter-spacing: 1px;
+        }
+
+        .main-nav ul {
+            list-style: none;
+            display: flex;
+            gap: 30px;
+        }
+
+        .main-nav a {
+            font-weight: 500;
+            padding: 8px 0;
+            position: relative;
+            text-decoration: none;
+            color: var(--color-text-dark);
+            transition: color var(--transition-speed);
+        }
+
+        .main-nav a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 3px;
+            background-color: var(--color-dark-green);
+            transition: width var(--transition-speed);
+        }
+
+        .main-nav a:hover::after,
+        .main-nav a.active::after {
+            width: 100%;
+        }
+
+        /* Update the icon color to black */
+.cart-icon {
+    position: relative;
+    font-size: 1.5rem;
+    cursor: pointer;
+    text-decoration: none;
+    color: #000000; /* Changed from green to black */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Fix the badge alignment */
+.cart-count {
+    position: absolute;
+    top: -10px; 
+    right: -5px;
+    background-color: var(--color-dark-green);
+    color: var(--color-white);
+    border-radius: 50%;
+    min-width: 18px;
+    height: 18px;
+    font-size: 0.65rem;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2px;
+    line-height: 1;
+}
+
+        .menu-toggle {
+    display: none; /* Hidden on desktop */
+    background: none;
+    border: none;
+    font-size: 1.8rem;
+    color: var(--color-dark-green);
+    cursor: pointer;
+}
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        main {
+            padding: 40px 0;
+        }
+
+        /* Hero Section */
+        .blog-hero {
+            background: linear-gradient(135deg, var(--color-dark-green) 0%, #2a692e 100%);
+            padding: 80px 20px;
+            text-align: center;
+            margin-bottom: 60px;
+            border-radius: 20px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .blog-hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -10%;
+            width: 500px;
+            height: 500px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+        }
+
+        .blog-hero h1 {
+            font-size: 3.5rem;
+            color: var(--color-white);
+            margin-bottom: 15px;
+            position: relative;
+            z-index: 1;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .blog-hero p {
+            font-size: 1.3rem;
+            color: var(--color-light-green);
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Blog Grid */
+        .blog-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 40px;
+            margin-bottom: 60px;
+        }
+
+        .blog-article {
+            background: var(--color-white);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px var(--color-shadow);
+            transition: all var(--transition-speed);
+        }
+
+        .blog-article:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+        }
+
+        .blog-image {
+            width: 100%;
+            height: 280px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .blog-content {
+            padding: 30px;
+        }
+
+        .blog-meta {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 15px;
+            font-size: 0.9rem;
+            color: #666;
+        }
+
+        .blog-meta span {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .blog-article h2 {
+            font-size: 1.8rem;
+            color: var(--color-dark-green);
+            margin-bottom: 15px;
+            line-height: 1.3;
+        }
+
+        .blog-excerpt {
+            color: #555;
+            font-size: 1.05rem;
+            line-height: 1.7;
+            margin-bottom: 20px;
+        }
+
+        .blog-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid #eee;
+        }
+
+        .tag {
+            background: var(--color-light-green);
+            color: var(--color-dark-green);
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+
+        /* Featured Article */
+        .featured-article {
+            background: linear-gradient(135deg, var(--color-pastel-green) 0%, var(--color-light-green) 100%);
+            border-radius: 20px;
+            padding: 50px;
+            margin-bottom: 60px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: center;
+            box-shadow: 0 10px 30px var(--color-shadow);
+        }
+
+        .featured-content h2 {
+            font-size: 2.5rem;
+            color: var(--color-dark-green);
+            margin-bottom: 20px;
+        }
+
+        .featured-badge {
+            background: var(--color-dark-green);
+            color: var(--color-white);
+            padding: 8px 20px;
+            border-radius: 25px;
+            display: inline-block;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+
+        .featured-content p {
+            font-size: 1.15rem;
+            line-height: 1.8;
+            color: #444;
+            margin-bottom: 15px;
+        }
+
+        .featured-image {
+            width: 100%;
+            height: 400px;
+            object-fit: cover;
+            border-radius: 15px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+        }
+
+        /* Newsletter Section */
+        .newsletter-section {
+            background: var(--color-white);
+            padding: 50px;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 10px 30px var(--color-shadow);
+            margin-bottom: 60px;
+        }
+
+        .newsletter-section h3 {
+            font-size: 2rem;
+            color: var(--color-dark-green);
+            margin-bottom: 15px;
+        }
+
+        .newsletter-section p {
+            font-size: 1.1rem;
+            color: #666;
+            margin-bottom: 30px;
+        }
+
+        .newsletter-form {
+            display: flex;
+            gap: 15px;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .newsletter-input {
+            flex: 1;
+            padding: 15px 20px;
+            border: 2px solid var(--color-light-green);
+            border-radius: 50px;
+            font-size: 1rem;
+            outline: none;
+            transition: border-color var(--transition-speed);
+        }
+
+        .newsletter-input:focus {
+            border-color: var(--color-dark-green);
+        }
+
+        .newsletter-btn {
+            background: var(--color-dark-green);
+            color: var(--color-white);
+            border: none;
+            padding: 15px 40px;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all var(--transition-speed);
+        }
+
+        .newsletter-btn:hover {
+            background: #2a692e;
+            transform: scale(1.05);
+        }
+
+        /* Footer */
+        .main-footer {
+            background-color: var(--color-dark-green);
+            color: var(--color-white);
+            padding: 30px 20px;
+            margin-top: 60px;
+            text-align: center;
+            border-radius: 20px 20px 0 0;
+        }
+
+        /* Login Button Style */
+.login-btn {
+    background-color: var(--color-dark-green);
+    color: white;
+    padding: 8px 20px;
+    border-radius: 20px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.9rem;
+}
+
+/* Fix User Menu Wrapper and Dropdown */
+.user-profile {
+    position: relative;
+    display: inline-block;
+    padding: 10px 0;
+}
+
+.profile-dropdown {
+    display: none;
+    position: absolute;
+    right: 0;
+    top: 100%;
+    background-color: white;
+    min-width: 160px;
+    box-shadow: 0px 8px 16px rgba(0,0,0,0.1);
+    z-index: 1000;
+    border-radius: 8px;
+    border: 1px solid #eee;
+    text-align: left;
+}
+
+.profile-dropdown a {
+    color: #333;
+    padding: 12px 16px;
+    text-decoration: none;
+    display: block;
+    font-size: 0.9rem;
+    font-weight: normal;
+}
+
+.profile-dropdown a:hover {
+    background-color: #f8f9fa;
+}
+
+.user-profile:hover .profile-dropdown {
+    display: block;
+}
+
+/* Nav Icons Alignment */
+.nav-icons {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+
+
+/* User Profile Dropdown */
+.user-profile {
+    position: relative;
+    cursor: pointer;
+    font-weight: 600;
+    color: var(--color-dark-green);
+    padding: 5px 10px;
+}
+
+.profile-dropdown {
+    display: none;
+    position: absolute;
+    top: 100%;
+    right: 0;
+    background: white;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    border-radius: 8px;
+    min-width: 150px;
+    z-index: 1000;
+}
+
+.profile-dropdown a {
+    display: block;
+    padding: 10px 15px;
+    color: #333;
+    text-decoration: none;
+    font-size: 0.9rem;
+}
+
+.profile-dropdown a:hover {
+    background-color: #f5f5f5;
+}
+
+.user-profile:hover .profile-dropdown {
+    display: block;
+}
+
+
+
+        /* Responsive */
+        @media (max-width: 992px) {
+            .featured-article {
+                grid-template-columns: 1fr;
+                padding: 30px;
+            }
+
+            .blog-hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .blog-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+       /* Optimized Mobile Menu Overlay */
+        @media (max-width: 768px) {
+    .menu-toggle {
+        display: block; /* Show button on mobile */
+    }
+
+    .main-nav {
+        display: none; /* Hide by default */
+        position: absolute;
+        top: 100%; /* Sits exactly below the header */
+        left: 0;
+        width: 100%;
+        background-color: var(--color-white);
+        padding: 0;
+        box-shadow: 0 10px 15px var(--color-shadow);
+        z-index: 9999; /* Ensure it's above the blog images */
+    }
+
+    /* This class is toggled by your JavaScript */
+    .main-nav.active {
+        display: block !important;
+        animation: slideDown 0.3s ease-out forwards;
+    }
+
+    .main-nav ul {
+        display: flex;
+        flex-direction: column; /* Stack links vertically */
+        gap: 0;
+        width: 100%;
+    }
+
+    .main-nav li {
+        width: 100%;
+    }
+
+    .main-nav a {
+        display: block;
+        padding: 15px 20px;
+        text-align: left;
+        border-bottom: 1px solid #f5f5f5;
+        font-size: 1.1rem;
+        width: 100%;
+    }
+
+    /* Hide the desktop underline effect on mobile */
+    .main-nav a::after {
+        display: none;
+    }
+
+    @keyframes slideDown {
+        from { opacity: 0; transform: translateY(-10px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+}
+    </style>
+</head>
+<body id="blog-page">
+
+    <header class="main-header">
+        <div class="header-content">
+            <div class="logo">
+                <a href="index.html">
+                <img src="assets/logo.jpeg" alt="NutriStop Logo" class="logo-img"> 
+                NutriStop
+            </a>
+            </div>
+            <nav class="main-nav">
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="shop.html">Shop</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="blog.html" class="active">Blog</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </nav>
+            <div class="nav-icons">
+    <div id="guest-nav">
+        <a href="login.html" class="login-btn">Login</a>
+    </div>
+
+    <div id="user-nav" style="display: none;">
+        <div class="user-profile">
+            👤 <span id="username-display">Account</span>
+            <div class="profile-dropdown">
+                <a href="profile.html">My Profile</a>
+                <a href="wishlist.html">❤️ My Wishlist</a>
+                <a href="my-orders.html">My Orders</a>
+                <hr style="border: 0; border-top: 1px solid #eee; margin: 5px 0;">
+                <a href="#" id="logout-link" style="color: #dc2626;">Logout</a>
+            </div>
+        </div>
+    </div>
+
+    <a href="cart.html" class="cart-icon">
+        <i class="fas fa-shopping-cart"></i>
+        <span class="cart-count" id="cart-counter">0</span>
+    </a>
+    
+    <button class="menu-toggle" id="menu-toggle">☰</button>
+</div>
+        </div>
+    </header>
+
+    <main>
+        <div class="container">
+            <!-- Hero Section -->
+            <div class="blog-hero">
+                <h1>Wellness Insights</h1>
+                <p>Discover the power of Amla through expert tips, recipes, and health wisdom</p>
+            </div>
+
+            <!-- Featured Article -->
+            <article class="featured-article">
+                <div class="featured-content">
+                    <span class="featured-badge">✨ Featured Article</span>
+                    <h2>The Comprehensive Benefits of Amla</h2>
+                    <p>Amla, often called a superfood, is revered for its incredible health properties. This small but mighty fruit packs more Vitamin C than oranges and contains powerful antioxidants that fight free radicals.</p>
+                    <p>Regular consumption of Amla has been linked to improved immunity, better digestion, enhanced skin health, and even anti-aging benefits. Its adaptogenic properties help your body manage stress more effectively.</p>
+                    <p>From boosting metabolism to promoting hair growth, Amla truly deserves its reputation as one of nature's most complete wellness solutions. Incorporate it into your daily routine through juice, candy, or traditional murabba.</p>
+                    <div class="blog-tags">
+                        <span class="tag">#Superfood</span>
+                        <span class="tag">#Health</span>
+                        <span class="tag">#Nutrition</span>
+                    </div>
+                </div>
+                <img src="https://images.unsplash.com/photo-1610348725531-843dff563e2c?w=800" alt="Fresh Amla Berries" class="featured-image">
+            </article>
+
+            <!-- Blog Grid -->
+            <div class="blog-grid">
+                <article class="blog-article">
+                    <img src="https://images.unsplash.com/photo-1505576399279-565b52d4ac71?w=800" alt="Immune system boost" class="blog-image">
+                    <div class="blog-content">
+                        <div class="blog-meta">
+                            <span>📅 January 15, 2025</span>
+                            <span>⏱️ 5 min read</span>
+                        </div>
+                        <h2>Amla for Immunity: Your Natural Shield</h2>
+                        <p class="blog-excerpt">In today's world, maintaining a strong immune system is more important than ever. Amla's exceptionally high Vitamin C content makes it a powerful natural immune booster.</p>
+                        <p class="blog-excerpt">With up to 20 times more Vitamin C than oranges, a single Amla berry can provide your daily requirement. The fruit also contains polyphenols and flavonoids that enhance your body's defense mechanisms against seasonal colds, flu, and infections.</p>
+                        <p class="blog-excerpt">Regular consumption helps increase white blood cell production and improves the body's ability to fight off harmful pathogens. Start your day with Amla juice or snack on Amla candy for continuous immune support.</p>
+                        <div class="blog-tags">
+                            <span class="tag">#Immunity</span>
+                            <span class="tag">#VitaminC</span>
+                            <span class="tag">#Wellness</span>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="blog-article">
+                    <img src="https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?w=800" alt="Beautiful hair and skin" class="blog-image">
+                    <div class="blog-content">
+                        <div class="blog-meta">
+                            <span>📅 January 10, 2025</span>
+                            <span>⏱️ 6 min read</span>
+                        </div>
+                        <h2>Unlock Natural Beauty with Amla</h2>
+                        <p class="blog-excerpt">Amla isn't just for internal health—it's been an ancient beauty secret for centuries. Rich in antioxidants and essential fatty acids, Amla promotes lustrous hair and glowing skin from within.</p>
+                        <p class="blog-excerpt">The fruit's high Vitamin C content boosts collagen production, essential for maintaining skin elasticity and reducing fine lines. For hair, Amla strengthens follicles, prevents premature graying, and adds natural shine.</p>
+                        <p class="blog-excerpt">Many people use Amla oil for hair care, while consuming Amla juice daily provides nutrients that work from the inside out. The result? Naturally radiant skin and stronger, healthier hair without harsh chemicals.</p>
+                        <div class="blog-tags">
+                            <span class="tag">#Beauty</span>
+                            <span class="tag">#HairCare</span>
+                            <span class="tag">#SkinHealth</span>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="blog-article">
+                    <img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=800" alt="Healthy cooking" class="blog-image">
+                    <div class="blog-content">
+                        <div class="blog-meta">
+                            <span>📅 January 5, 2025</span>
+                            <span>⏱️ 8 min read</span>
+                        </div>
+                        <h2>Delicious Amla Recipes to Try</h2>
+                        <p class="blog-excerpt">Beyond juice and candy, Amla can be a versatile kitchen ingredient. Here are three simple yet delicious ways to incorporate this superfruit into your daily meals.</p>
+                        <p class="blog-excerpt"><strong>1. Amla Chutney:</strong> Blend fresh Amla with green chilies, coriander, and a pinch of salt. This tangy condiment pairs perfectly with Indian meals and provides a nutritional boost.</p>
+                        <p class="blog-excerpt"><strong>2. Amla Smoothie:</strong> Combine Amla juice with banana, honey, and yogurt for a refreshing breakfast drink packed with probiotics and vitamins.</p>
+                        <p class="blog-excerpt"><strong>3. Amla Rice:</strong> Cook rice with Amla powder, turmeric, and curry leaves for a fragrant, immunity-boosting meal that's both nutritious and flavorful.</p>
+                        <div class="blog-tags">
+                            <span class="tag">#Recipes</span>
+                            <span class="tag">#Cooking</span>
+                            <span class="tag">#HealthyEating</span>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="blog-article">
+                    <img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=800" alt="Digestive health" class="blog-image">
+                    <div class="blog-content">
+                        <div class="blog-meta">
+                            <span>📅 December 28, 2024</span>
+                            <span>⏱️ 5 min read</span>
+                        </div>
+                        <h2>Amla for Digestive Wellness</h2>
+                        <p class="blog-excerpt">Good digestion is the foundation of overall health, and Amla has been traditionally used to support the digestive system for thousands of years in Ayurvedic medicine.</p>
+                        <p class="blog-excerpt">The fiber content in Amla helps regulate bowel movements and prevents constipation. It also stimulates the secretion of gastric juices, improving nutrient absorption and reducing bloating.</p>
+                        <p class="blog-excerpt">Amla's anti-inflammatory properties soothe the digestive tract and can help manage conditions like acidity and heartburn. Taking Amla murabba after meals is a traditional practice that aids digestion while satisfying your sweet tooth naturally.</p>
+                        <div class="blog-tags">
+                            <span class="tag">#Digestion</span>
+                            <span class="tag">#GutHealth</span>
+                            <span class="tag">#Ayurveda</span>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="blog-article">
+                    <img src="https://images.unsplash.com/photo-1506126613408-eca07ce68773?w=800" alt="Yoga and meditation" class="blog-image">
+                    <div class="blog-content">
+                        <div class="blog-meta">
+                            <span>📅 December 20, 2024</span>
+                            <span>⏱️ 7 min read</span>
+                        </div>
+                        <h2>Amla in Traditional Ayurvedic Practice</h2>
+                        <p class="blog-excerpt">In Ayurveda, Amla is considered a 'Rasayana'—a rejuvenating herb that promotes longevity and vitality. It's one of the three fruits in the famous Triphala formulation.</p>
+                        <p class="blog-excerpt">Amla balances all three doshas (Vata, Pitta, and Kapha), making it suitable for everyone regardless of their body constitution. Its cooling properties make it especially beneficial during hot seasons or for those with excess heat in the body.</p>
+                        <p class="blog-excerpt">Ancient texts praise Amla for its ability to enhance memory, improve eyesight, and promote overall vitality. Modern science is now validating many of these traditional claims through research on Amla's antioxidant and anti-inflammatory properties.</p>
+                        <div class="blog-tags">
+                            <span class="tag">#Ayurveda</span>
+                            <span class="tag">#Tradition</span>
+                            <span class="tag">#Holistic</span>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="blog-article">
+                    <img src="https://images.unsplash.com/photo-1505751172876-fa1923c5c528?w=800" alt="Heart health" class="blog-image">
+                    <div class="blog-content">
+                        <div class="blog-meta">
+                            <span>📅 December 15, 2024</span>
+                            <span>⏱️ 6 min read</span>
+                        </div>
+                        <h2>Amla for Heart Health and Vitality</h2>
+                        <p class="blog-excerpt">Your heart works tirelessly every day, and Amla offers powerful support for cardiovascular health through multiple mechanisms backed by scientific research.</p>
+                        <p class="blog-excerpt">Studies show that Amla helps reduce bad cholesterol (LDL) while increasing good cholesterol (HDL). Its antioxidants protect blood vessels from oxidative damage and improve circulation throughout the body.</p>
+                        <p class="blog-excerpt">Regular Amla consumption has been associated with better blood pressure regulation and reduced risk of arterial plaque formation. The chromium in Amla also helps regulate blood sugar levels, supporting overall metabolic health.</p>
+                        <div class="blog-tags">
+                            <span class="tag">#HeartHealth</span>
+                            <span class="tag">#Cardio</span>
+                            <span class="tag">#Prevention</span>
+                        </div>
+                    </div>
+                </article>
+            </div>
+
+            <!-- Newsletter Section -->
+            <section class="newsletter-section">
+                <h3>📬 Stay Updated with Wellness Tips</h3>
+                <p>Subscribe to our newsletter for exclusive recipes, health insights, and special offers</p>
+                <form class="newsletter-form" onsubmit="return handleSubscribe(event)">
+                    <input type="email" class="newsletter-input" placeholder="Enter your email address" required>
+                    <button type="submit" class="newsletter-btn">Subscribe</button>
+                </form>
+            </section>
+        </div>
+    </main>
+
+    <footer class="main-footer">
+        <div class="footer-bottom">
+            <p>&copy; 2025 NutriStop. All rights reserved.| Design and developed by <a href="https://indzone.in/"><b>Indzone.</b></a></p>
+        </div>
+    </footer>
+
+    <script>
+       document.addEventListener('DOMContentLoaded', () => {
+    // 1. MOBILE MENU LOGIC (Matches About.html)
+    const menuToggle = document.getElementById('menu-toggle');
+    const mainNav = document.querySelector('.main-nav');
+
+    if (menuToggle && mainNav) {
+        menuToggle.addEventListener('click', (e) => {
+            e.stopPropagation();
+            mainNav.classList.toggle('active');
+            menuToggle.textContent = mainNav.classList.contains('active') ? '✕' : '☰';
+        });
+
+        // Close menu when clicking a link
+        mainNav.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                mainNav.classList.remove('active');
+                menuToggle.textContent = '☰';
+            });
+        });
+
+        // Close menu when clicking outside
+        document.addEventListener('click', (e) => {
+            if (mainNav.classList.contains('active') && !mainNav.contains(e.target) && e.target !== menuToggle) {
+                mainNav.classList.remove('active');
+                menuToggle.textContent = '☰';
+            }
+        });
+    }
+
+    // 2. AUTHENTICATION STATUS
+    const guestNav = document.getElementById('guest-nav');
+    const userNav = document.getElementById('user-nav');
+    const userDisplay = document.getElementById('username-display');
+    const logoutLink = document.getElementById('logout-link');
+
+    const userData = localStorage.getItem('nutristop_user');
+    const token = localStorage.getItem('nutristop_token');
+
+    if (token && userData) {
+        try {
+            const user = JSON.parse(userData);
+            if (guestNav) guestNav.style.display = 'none';
+            if (userNav) userNav.style.display = 'block';
+            if (userDisplay) userDisplay.textContent = user.name ? user.name.split(' ')[0] : 'Account';
+        } catch (e) {
+            console.error("Auth parse error:", e);
+        }
+    }
+
+    // 3. LOGOUT HANDLER
+    if (logoutLink) {
+        logoutLink.addEventListener('click', (e) => {
+            e.preventDefault();
+            localStorage.removeItem('nutristop_token');
+            localStorage.removeItem('nutristop_user');
+            window.location.href = 'index.html';
+        });
+    }
+
+    // 4. CART BADGE UPDATE
+    const cartCounter = document.getElementById('cart-counter');
+    function updateCartBadge() {
+        const cart = JSON.parse(localStorage.getItem('cart')) || [];
+        const totalItems = cart.reduce((sum, item) => sum + (item.quantity || 1), 0);
+        if (cartCounter) {
+            cartCounter.textContent = totalItems;
+            cartCounter.style.display = totalItems > 0 ? 'flex' : 'none';
+        }
+    }
+    updateCartBadge();
+
+    // 5. SCROLL ANIMATIONS (Intersection Observer)
+    const articles = document.querySelectorAll('.blog-article');
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.style.opacity = '1';
+                entry.target.style.transform = 'translateY(0)';
+                observer.unobserve(entry.target);
+            }
+        });
+    }, { threshold: 0.1 });
+
+    articles.forEach(article => {
+        article.style.opacity = '0';
+        article.style.transform = 'translateY(30px)';
+        article.style.transition = 'all 0.6s ease-out';
+        observer.observe(article);
+    });
+});
+
+// Newsletter subscription function (Needs to be global to work with onsubmit)
+function handleSubscribe(event) {
+    event.preventDefault();
+    const btn = event.target.querySelector('.newsletter-btn');
+    const input = event.target.querySelector('.newsletter-input');
+    
+    btn.textContent = 'Subscribed! ✓';
+    btn.style.backgroundColor = '#2a692e';
+    input.value = '';
+    
+    setTimeout(() => {
+        btn.textContent = 'Subscribe';
+        btn.style.backgroundColor = '';
+    }, 3000);
+    return false;
+}
+    </script>
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Wishlist - NutriStop</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        .wishlist-header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding: 40px 0;
+            background-color: var(--color-light-green);
+            border-radius: var(--border-radius-base);
+        }
+
+        /* Wishlist specific grid adjustments */
+        #wishlist-grid {
+            min-height: 300px;
+        }
+
+        .empty-wishlist {
+            text-align: center;
+            grid-column: 1 / -1;
+            padding: 50px;
+        }
+
+        .empty-wishlist i {
+            font-size: 4rem;
+            color: var(--color-pastel-green);
+            margin-bottom: 20px;
+        }
+
+        /* Heart icon styling for removal */
+        .remove-wishlist-btn {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: white;
+            border: none;
+            color: #dc2626;
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+            transition: 0.3s;
+            z-index: 10;
+        }
+
+        .remove-wishlist-btn:hover {
+            transform: scale(1.1);
+            background: #fee2e2;
+        }
+
+        .user-menu-wrapper {
+    position: relative;
+    display: inline-block;
+}
+
+.user-dropdown {
+    display: none;
+    position: absolute;
+    right: 0;
+    top: 100%;
+    background-color: white;
+    min-width: 180px;
+    box-shadow: 0px 8px 16px rgba(0,0,0,0.1);
+    border-radius: 8px;
+    z-index: 1000;
+    padding: 10px 0;
+}
+
+.user-menu-wrapper:hover .user-dropdown {
+    display: block;
+}
+
+.user-dropdown a {
+    color: #333;
+    padding: 10px 20px;
+    text-decoration: none;
+    display: block;
+    font-size: 14px;
+    transition: background 0.2s;
+}
+
+.user-dropdown a:hover {
+    background-color: #f8f9fa;
+    color: #166534;
+}
+
+.user-dropdown hr {
+    border: 0;
+    border-top: 1px solid #eee;
+    margin: 5px 0;
+}
+    </style>
+</head>
+<body>
+
+    <header class="main-header">
+    <div class="header-content">
+        <div class="logo">
+    <a href="index.html">
+        <img src="assets/logo.jpeg" alt="NutriStop Logo" class="logo-img"> 
+        NutriStop
+    </a>
+</div>
+        <nav class="main-nav" id="main-nav">
+            <ul>
+                <li><a href="index.html" class="active">Home</a></li>
+                <li><a href="shop.html">Shop</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="blog.html">Blog</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </nav>
+
+        <div class="nav-icons">
+            <a href="login.html" class="user-icon" id="login-link">👤 Login</a>
+            <a href="register.html" class="user-icon" id="register-link">👤 Register</a>
+
+            <div class="user-menu-wrapper" id="user-account-wrapper" style="display: none;">
+                <a href="#" class="user-icon" id="user-account">
+                    👤 <span id="username-display">Account</span>
+                </a>
+                <div class="user-dropdown">
+                    <a href="profile.html">My Profile</a>
+                    <a href="wishlist.html">❤️ My Wishlist</a>
+                    <a href="my-orders.html">My Orders</a>
+                    <hr>
+                    <a href="#" id="logout-link">Logout</a>
+                </div>
+            </div>
+
+            <a href="cart.html" class="cart-icon">
+                <i class="fas fa-shopping-cart"></i>
+                <span class="cart-count" id="cart-counter">0</span>
+            </a>
+            
+            <button class="menu-toggle" id="menu-toggle">☰</button>
+        </div>
+    </div>
+</header>
+
+    <main class="container">
+        <section class="wishlist-header">
+            <h1>My Favorites</h1>
+            <p>The products you love, all in one place.</p>
+        </section>
+
+        <div id="wishlist-grid" class="product-grid">
+            <div class="empty-wishlist" id="loading-state">
+                <p>Loading your wishlist...</p>
+            </div>
+        </div>
+    </main>
+
+    <footer class="main-footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>NutriStop</h4>
+                    <p>Your one-stop shop for premium supplements.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <a href="shop.html">Shop All</a>
+                    <a href="profile.html">My Account</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 NutriStop. All rights reserved.| Design and developed by <a href="https://indzone.in/"><b>Indzone.</b></a></p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+    // ===== CONFIGURATION =====
+const API_URL = "http://127.0.0.1:5000/api"; 
+const BACKEND_UPLOADS = "http://127.0.0.1:5000/uploads/";
+const PLACEHOLDER = 'https://placehold.co/400x400?text=NutriStop';
+const token = localStorage.getItem('nutristop_token') || localStorage.getItem('token');
+
+const user = localStorage.getItem('nutristop_user');
+
+if (!token && !user) {
+    console.warn("No credentials found, redirecting...");
+    window.location.replace('login.html');
+}
+
+// ===== AUTH UI LOGIC =====
+function updateAuthUI() {
+    const userJson = localStorage.getItem("nutristop_user");
+    const loginLink = document.getElementById("login-link");
+    const registerLink = document.getElementById("register-link");
+    const userWrapper = document.getElementById("user-account-wrapper");
+    const usernameDisplay = document.getElementById("username-display");
+
+    if (token && userJson) {
+        try {
+            const userData = JSON.parse(userJson);
+            const firstName = userData.name ? userData.name.split(' ')[0] : 'Account';
+
+            if (loginLink) loginLink.style.display = 'none';
+            if (registerLink) registerLink.style.display = 'none';
+            if (userWrapper) {
+                userWrapper.style.display = "inline-block";
+                if (usernameDisplay) usernameDisplay.textContent = firstName;
+            }
+        } catch (e) {
+            console.error("Error parsing user data:", e);
+        }
+    }
+}
+
+// ===== WISHLIST LOGIC =====
+async function fetchWishlist() {
+    try {
+        const response = await fetch(`${API_URL}/wishlist/`, {
+            headers: { 
+                'Authorization': `Bearer ${token}`,
+                'Content-Type': 'application/json'
+            }
+        });
+
+        if (response.status === 401) {
+    console.error("Token invalid, but NOT deleting it yet for safety.");
+    // alert("Session expired. Please login again.");
+    // window.location.href = 'login.html';
+    return;
+}
+
+        const items = await response.json();
+        renderWishlist(items);
+    } catch (err) {
+        console.error("Failed to fetch wishlist", err);
+        document.getElementById('wishlist-grid').innerHTML = `
+            <div class="empty-wishlist">
+                <p>Error loading favorites. Please try refreshing the page.</p>
+            </div>`;
+    }
+}
+
+function renderWishlist(items) {
+    const grid = document.getElementById('wishlist-grid');
+    // Handle both array and object responses
+    const wishlistArray = Array.isArray(items) ? items : (items.wishlist || []);
+
+    if (wishlistArray.length === 0) {
+        grid.innerHTML = `
+            <div class="empty-wishlist">
+                <i class="fas fa-heart-broken"></i>
+                <h2>Your wishlist is empty</h2>
+                <p>Browse our products and add your favorites here!</p>
+                <a href="shop.html" class="btn-buy-now" style="display:inline-block; margin-top:20px; text-decoration:none;">Go to Shop</a>
+            </div>`;
+        return;
+    }
+
+    grid.innerHTML = wishlistArray.map(item => {
+        // Build correct image path
+        const filename = item.image_url || item.image;
+        const displayImage = (filename && !filename.startsWith('http')) 
+            ? `${BACKEND_UPLOADS}${filename}` 
+            : (filename || PLACEHOLDER);
+
+        return `
+            <div class="product-card card" id="wishlist-item-${item.product_id}" style="position: relative; background: #fff; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 15px rgba(0,0,0,0.05);">
+                <button class="remove-wishlist-btn" onclick="removeFromWishlist(${item.product_id})" title="Remove">
+                    <i class="fas fa-trash"></i>
+                </button>
+                <div class="product-image-container" style="height: 220px; display: flex; align-items: center; justify-content: center; padding: 15px;">
+                    <img src="${displayImage}" alt="${item.name}" 
+                         style="max-width: 100%; max-height: 100%; object-fit: contain;"
+                         onerror="this.src='${PLACEHOLDER}'">
+                </div>
+                <div class="product-info" style="padding: 15px; text-align: center; border-top: 1px solid #f5f5f5;">
+                    <h3 style="font-size: 1.1rem; margin-bottom: 5px;">${item.name}</h3>
+                   <p class="price-tag" style="font-weight: bold; color: #166534; font-size: 1.2rem; margin-bottom: 15px;">
+    ${item.discount_price ? `<span style="text-decoration:line-through; color:#999; font-size:0.9rem; margin-right:5px;">₹${item.discount_price}</span>` : ''}
+    ₹${item.price}
+</p>
+                    <div class="product-actions">
+                        <button class="btn-buy-now" style="width: 100%;" onclick="moveToCart(${item.product_id}, '${item.name}', ${item.price}, '${filename}')">
+                            <i class="fas fa-shopping-cart"></i> Add to Cart
+                        </button>
+                    </div>
+                </div>
+            </div>
+        `;
+    }).join('');
+}
+
+async function removeFromWishlist(productId) {
+    if (!confirm("Remove this item from your favorites?")) return;
+
+    try {
+        const response = await fetch(`${API_URL}/wishlist/remove/${productId}`, {
+            method: 'DELETE',
+            headers: { 'Authorization': `Bearer ${token}` }
+        });
+
+        if (response.ok) {
+            // 1. Update UI
+            const element = document.getElementById(`wishlist-item-${productId}`);
+            if (element) element.remove();
+            
+            // 2. IMPORTANT: Sync LocalStorage so homepage hearts update
+            let localWishlist = JSON.parse(localStorage.getItem('nutristop_wishlist') || '[]');
+            localWishlist = localWishlist.filter(id => id.toString() !== productId.toString());
+            localStorage.setItem('nutristop_wishlist', JSON.stringify(localWishlist));
+
+            if (document.querySelectorAll('.product-card').length === 0) {
+                renderWishlist([]);
+            }
+        }
+    } catch (err) {
+        alert("Failed to remove item.");
+    }
+}
+
+// ===== CART INTEGRATION =====
+function moveToCart(id, name, price, image) {
+    let cart = JSON.parse(localStorage.getItem('nutristop_cart') || '[]');
+    const existing = cart.find(item => item.id === id);
+
+    if (existing) {
+        existing.quantity += 1;
+    } else {
+        cart.push({ id, name, price, image, quantity: 1 });
+    }
+
+    localStorage.setItem('nutristop_cart', JSON.stringify(cart));
+    updateCartCounter();
+    alert(`🛒 ${name} added to cart!`);
+}
+
+function updateCartCounter() {
+    const cart = JSON.parse(localStorage.getItem('nutristop_cart') || '[]');
+    const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+    const counter = document.getElementById('cart-counter');
+    if (counter) counter.textContent = totalItems;
+}
+
+// ===== INITIALIZATION =====
+document.addEventListener('DOMContentLoaded', () => {
+    updateAuthUI();
+    fetchWishlist();
+    updateCartCounter();
+});
+
+// Logout Listener
+document.addEventListener('click', (e) => {
+    if (e.target.id === 'logout-link' || e.target.closest('#logout-link')) {
+        localStorage.removeItem('nutristop_token');
+        localStorage.removeItem('nutristop_user');
+        window.location.href = "index.html";
+    }
+});
+</script>
+</body>
+</html>

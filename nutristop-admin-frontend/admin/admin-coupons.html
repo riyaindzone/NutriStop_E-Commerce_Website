@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Manage Coupons - NutriStop Admin</title>
+    <link rel="stylesheet" href="admin-styles.css" />
+    <script src="config.js"></script>
+    <script src="admin-common.js"></script>
+    <style>
+        .coupon-grid {
+            display: grid;
+            grid-template-columns: 380px 1fr;
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+        .coupon-card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 12px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+            height: fit-content;
+        }
+        .form-group { margin-bottom: 1.2rem; }
+        .form-group label { 
+            display: block; 
+            margin-bottom: 0.5rem; 
+            font-weight: 600; 
+            font-size: 0.85rem; 
+            color: #4b5563; 
+        }
+        .form-group input, .form-group select { 
+            width: 100%; padding: 0.75rem; border: 1px solid #d1d5db; border-radius: 8px; outline: none; transition: all 0.2s;
+        }
+        .form-group input:focus { border-color: #16a34a; box-shadow: 0 0 0 2px rgba(22, 163, 74, 0.1); }
+        
+        /* Specialized UI for Conditional Fields */
+        .conditional-container {
+            background: #f0fdf4;
+            padding: 1rem;
+            border-radius: 8px;
+            border: 1px dashed #16a34a;
+            margin-bottom: 1.2rem;
+            display: none; /* Controlled by JS */
+        }
+
+        .btn-activate {
+            width: 100%; background: #16a34a; color: white; border: none; padding: 0.8rem; 
+            border-radius: 8px; font-weight: 600; cursor: pointer; transition: background 0.2s;
+        }
+        .btn-activate:hover { background: #15803d; }
+
+        .usage-badge {
+            background: #dbeafe;
+            color: #1e40af;
+            padding: 2px 8px;
+            border-radius: 10px;
+            font-size: 0.75rem;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <h1>🌿 NutriStop</h1>
+        </div>
+        <nav class="sidebar-nav">
+            <a href="/admin/dashboard.html" class="nav-item"><span>🏠</span><span>Dashboard</span></a>
+            <a href="/admin/products.html" class="nav-item"><span>📦</span><span>Products</span></a>
+            <a href="/admin/orders.html" class="nav-item"><span>🛒</span><span>Orders</span></a>
+            <a href="/admin/coupons.html" class="nav-item active"><span>🎟️</span><span>Coupons</span></a>
+            <a href="/admin/customers.html" class="nav-item"><span>👥</span><span>Customers</span></a>
+            <a href="/admin/settings.html" class="nav-item"><span>⚙️</span><span>Settings</span></a>
+            <button class="nav-item logout-btn" id="logoutBtn"><span>🚪</span><span>Logout</span></button>
+        </nav>
+    </div>
+
+    <div class="main-content" id="mainContent">
+        <div class="top-bar">
+            <button class="menu-btn" id="menuBtn">☰</button>
+            <div class="user-info">
+                <span id="adminName">Admin User</span>
+                <div class="user-avatar" id="adminAvatar">A</div>
+            </div>
+        </div>
+
+        <div class="page-content">
+            <h2 class="page-title">Discount Management System</h2>
+
+            <div class="coupon-grid">
+                <div class="coupon-card">
+                    <h3 class="chart-title" style="margin-bottom: 1rem;">✨ Configure New Offer</h3>
+                    <form id="couponForm">
+                        <div class="form-group">
+                            <label>Coupon Code / Campaign Name</label>
+                            <input type="text" id="couponCode" placeholder="E.g. SAVE100 or DIWALI20" required />
+                        </div>
+
+                        <div class="form-group">
+                            <label>Discount Strategy</label>
+                            <select id="discountType">
+                                <option value="percentage">1. Percentage Discount (%)</option>
+                                <option value="fixed">2. Flat / Fixed Amount (₹)</option>
+                                <option value="coupon_code">3. Coupon Code Discount</option>
+                                <option value="first_time">4. First-Time User Discount</option>
+                                <option value="min_cart">5. Minimum Cart Value Discount</option>
+                                <option value="bogo">6. Buy One Get One (BOGO)</option>
+                                <option value="seasonal">7. Seasonal / Festival Discount</option>
+                                <option value="product_specific">8. Product-Specific Discount</option>
+                                <option value="category_specific">9. Category-Based Discount</option>
+                                <option value="loyalty">10. Loyalty / Reward Discount</option>
+                                <option value="bank_offer">11. Bank / Payment Method Discount</option>
+                                <option value="free_shipping">12. Free Shipping Discount</option>
+                            </select>
+                        </div>
+
+                        <div id="conditionalSection" class="conditional-container">
+                            <div class="form-group" id="minOrderGroup" style="display:none;">
+                                <label>Minimum Order Value (₹)</label>
+                                <input type="number" id="minOrderValue" placeholder="e.g. 1500">
+                            </div>
+                            <div class="form-group" id="targetItemGroup" style="display:none;">
+                                <label>Target Product/Category Name</label>
+                                <input type="text" id="targetItem" placeholder="e.g. Rose Gulkand">
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Discount Value</label>
+                            <input type="number" id="discountValue" placeholder="Value (e.g. 50)" required />
+                        </div>
+
+                        <div class="form-group">
+                            <label>Max Users (Usage Limit)</label>
+                            <input type="number" id="usageLimit" placeholder="Total users allowed" required />
+                            <small style="color: #6b7280;">Total number of customers who can use this.</small>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Expiry Date</label>
+                            <input type="date" id="expiryDate" required />
+                        </div>
+
+                        <button type="submit" class="btn-activate">Activate Offer</button>
+                    </form>
+                </div>
+
+                <div class="table-container">
+                    <div style="padding: 1rem">
+                        <h3 class="chart-title">Active Offers & Analytics</h3>
+                    </div>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Code</th>
+                                <th>Type</th>
+                                <th>Value</th>
+                                <th>Usage (Used/Limit)</th>
+                                <th>Expiry</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="couponList">
+                            </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="table-container" style="margin-top: 2rem">
+                <div style="padding: 1rem">
+                    <h3 class="chart-title">Redemption Logs</h3>
+                    <p style="font-size: 0.85rem; color: #6b7280;">Tracking unique users: Each customer can only use a specific code once.</p>
+                </div>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Customer</th>
+                            <th>Coupon Code</th>
+                            <th>Order ID</th>
+                            <th>Saved Amount</th>
+                            <th>Date</th>
+                        </tr>
+                    </thead>
+                    <tbody id="usageHistoryBody">
+                        </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    
+    
+    <script type="module" src="admin-coupons.js"></script>
+</body>
+</html>

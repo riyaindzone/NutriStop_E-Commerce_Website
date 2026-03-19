@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Orders - NutriStop Admin</title>
+    <link rel="stylesheet" href="/admin/admin-styles.css">
+    <script src="/admin/config.js"></script>
+</head>
+<body>
+    <div class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+    <div class="logo-container" style="display: flex; align-items: center; gap: 12px; padding: 5px 10px;">
+        <img id="adminLogo" alt="NutriStop Logo" 
+             style="width: 40px; height: 40px; border-radius: 50%; object-fit: cover; border: 2px solid rgba(255, 255, 255, 0.2); display: none;">
+        <h1 style="font-size: 1.25rem; color: white; margin: 0; white-space: nowrap;">NutriStop</h1>
+    </div>
+</div>
+        <nav class="sidebar-nav">
+            <a href="dashboard.html" class="nav-item">
+                <span>🏠</span>
+                <span>Dashboard</span>
+            </a>
+            <a href="products.html" class="nav-item">
+                <span>📦</span>
+                <span>Products</span>
+            </a>
+            <a href="orders.html" class="nav-item active">
+                <span>🛒</span>
+                <span>Orders</span>
+            </a>
+            </a>
+  <a href="/admin/coupons.html" class="nav-item">
+    <span>🎟️</span>
+    <span>Coupons</span>
+  </a>
+  <a href="/admin/offers.html" class="nav-item">
+    <span>🔥</span>
+    <span>Offers</span>
+  </a>
+            <a href="customers.html" class="nav-item">
+                <span>👥</span>
+                <span>Customers</span>
+            </a>
+            <a href="settings.html" class="nav-item">
+                <span>⚙️</span>
+                <span>Settings</span>
+            </a>
+            <button class="nav-item logout-btn" id="logoutBtn">
+                <span>🚪</span>
+                <span>Logout</span>
+            </button>
+        </nav>
+    </div>
+
+    <div class="main-content" id="mainContent">
+        <div class="top-bar">
+            <button class="menu-btn" id="menuBtn">☰</button>
+            <div class="user-info">
+                <span style="font-size: 0.875rem; color: #6b7280">Admin User</span>
+                <div class="user-avatar">A</div>
+            </div>
+        </div>
+
+        <div class="page-content">
+            <h2 class="page-title">Orders Management</h2>
+            
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Order ID</th>
+                            <th>Customer</th>
+                            <th>Email</th>
+                            <th>Items</th>
+                            <th>Total</th>
+                            <th>Status</th>
+                            <th>Date</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="ordersTable"></tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <script src="/admin/admin-data.js"></script>
+    <script src="/admin/admin-common.js"></script>
+    <script>
+    const API_BASE_URL = "http://127.0.0.1:5000/api";
+
+    // 1. Fetch Orders from Backend
+    async function initOrders() {
+
+        const token = localStorage.getItem("token");
+        // 1. Load the Logo from CONFIG
+    const sidebarLogo = document.getElementById("adminLogo");
+    if (sidebarLogo && typeof CONFIG !== 'undefined' && CONFIG.LOGO_URL) {
+        sidebarLogo.src = CONFIG.LOGO_URL;
+        sidebarLogo.style.display = 'block';
+    }
+        
+        // Redirect if not logged in
+        if (!token) {
+            window.location.replace("login.html");
+            return;
+        }
+
+        try {
+            const res = await fetch(`${API_BASE_URL}/orders/`, {
+                method: "GET",
+                headers: { 
+                    "Authorization": `Bearer ${token}`,
+                    "Accept": "application/json"
+                }
+            });
+
+            const data = await res.json();
+
+            if (res.ok) {
+                // Ensure we handle the {"orders": []} structure from your Python script
+                renderOrders(data.orders || []);
+            } else {
+                console.error("Server Error:", data.message);
+                if(res.status === 401) window.location.replace("login.html");
+            }
+        } catch (err) {
+            console.error("Connection Error:", err);
+            const table = document.getElementById('ordersTable');
+            table.innerHTML = '<tr><td colspan="8" style="text-align:center; color:red;">Could not connect to server. Check if Flask is running.</td></tr>';
+        }
+    }
+
+    // 2. Build the Table Rows
+    function renderOrders(ordersList) {
+        const table = document.getElementById('ordersTable');
+        table.innerHTML = '';
+
+        if (ordersList.length === 0) {
+            table.innerHTML = '<tr><td colspan="8" style="text-align:center;">No orders found in database.</td></tr>';
+            return;
+        }
+
+        ordersList.forEach(order => {
+            const row = document.createElement('tr');
+            
+            // Format the date nicely
+            const orderDate = order.created_at ? new Date(order.created_at).toLocaleDateString() : 'N/A';
+
+            row.innerHTML = `
+                <td><strong>#ORD-${order.id}</strong></td>
+                <td>${order.customer_name}</td>
+                <td>${order.customer_email || 'N/A'}</td>
+                <td>${order.item_count || 0} items</td>
+                <td><strong>₹${parseFloat(order.total_amount).toFixed(2)}</strong></td>
+                <td>
+                    <select class="status-badge status-${order.status}" 
+                            onchange="updateStatus(${order.id}, this.value)"
+                            style="border: 1px solid #ccc; cursor: pointer; padding: 5px; border-radius: 4px; background: white;">
+                        <option value="pending" ${order.status === 'pending' ? 'selected' : ''}>Pending</option>
+                        <option value="processing" ${order.status === 'processing' ? 'selected' : ''}>Processing</option>
+                        <option value="shipped" ${order.status === 'shipped' ? 'selected' : ''}>Shipped</option>
+                        <option value="delivered" ${order.status === 'delivered' ? 'selected' : ''}>Delivered</option>
+                    </select>
+                </td>
+                <td>${orderDate}</td>
+                <td>
+                    <button onclick="viewOrderDetails(${order.id})" 
+                            style="background: #3b82f6; color: white; border: none; padding: 0.5rem 1rem; border-radius: 0.25rem; cursor: pointer;">
+                        👁️ View
+                    </button>
+                </td>
+            `;
+            table.appendChild(row);
+        });
+    }
+
+    // 3. Update Order Status in Database
+    async function updateStatus(orderId, newStatus) {
+        const token = localStorage.getItem("token");
+        try {
+            const res = await fetch(`${API_BASE_URL}/orders/${orderId}`, {
+                method: "PUT",
+                headers: { 
+                    "Content-Type": "application/json",
+                    "Authorization": `Bearer ${token}` 
+                },
+                body: JSON.stringify({ status: newStatus })
+            });
+
+            if (res.ok) {
+                alert(`Order #${orderId} updated to ${newStatus}`);
+                // No need to refresh entire table, just update select color if desired
+            } else {
+                alert("Failed to update status.");
+            }
+        } catch (err) {
+            alert("Network error while updating status.");
+        }
+    }
+
+    // 4. View Specific Items in Order
+    async function viewOrderDetails(orderId) {
+        const token = localStorage.getItem("token");
+        try {
+            const res = await fetch(`${API_BASE_URL}/orders/${orderId}`, {
+                headers: { "Authorization": `Bearer ${token}` }
+            });
+            const data = await res.json();
+            
+            if (res.ok) {
+                // Creates a simple list of products in the order
+                let itemList = data.items.map(i => `- ${i.name} (Qty: ${i.quantity}) @ ₹${i.price}`).join('\n');
+                alert(`Order #${orderId} Details:\n\n${itemList || "No items found."}`);
+            }
+        } catch (err) {
+            alert("Error fetching order details.");
+        }
+    }
+
+    document.addEventListener("DOMContentLoaded", initOrders);
+</script>
+</body>
+</html>

@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Settings - NutriStop Admin</title>
+    <link rel="stylesheet" href="/admin/admin-styles.css">
+    <script src="/admin/config.js"></script>
+    <!-- <script src="admin-auth.js"></script> -->
+    <script src="/admin/admin-common.js"></script>
+</head>
+<body>
+    <div class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+    <div class="logo-container" style="display: flex; align-items: center; gap: 12px; padding: 5px 10px;">
+        <img id="adminLogo" alt="NutriStop Logo" 
+             style="width: 40px; height: 40px; border-radius: 50%; object-fit: cover; border: 2px solid rgba(255, 255, 255, 0.2); display: none;">
+        <h1 style="font-size: 1.25rem; color: white; margin: 0; white-space: nowrap;">NutriStop</h1>
+    </div>
+</div>
+        <nav class="sidebar-nav">
+            <a href="dashboard.html" class="nav-item">
+                <span>🏠</span>
+                <span>Dashboard</span>
+            </a>
+            <a href="products.html" class="nav-item">
+                <span>📦</span>
+                <span>Products</span>
+            </a>
+            <a href="orders.html" class="nav-item">
+                <span>🛒</span>
+                <span>Orders</span>
+            </a>
+            </a>
+  <a href="/admin/coupons.html" class="nav-item">
+    <span>🎟️</span>
+    <span>Coupons</span>
+  </a>
+  <a href="/admin/offers.html" class="nav-item">
+    <span>🔥</span>
+    <span>Offers</span>
+  </a>
+            <a href="customers.html" class="nav-item">
+                <span>👥</span>
+                <span>Customers</span>
+            </a>
+            <a href="settings.html" class="nav-item active">
+                <span>⚙️</span>
+                <span>Settings</span>
+            </a>
+            <button class="nav-item logout-btn" id="logoutBtn">
+                <span>🚪</span>
+                <span>Logout</span>
+            </button>
+        </nav>
+    </div>
+
+    <div class="main-content" id="mainContent">
+        <div class="top-bar">
+            <button class="menu-btn" id="menuBtn">☰</button>
+            <div class="user-info">
+                <span style="font-size: 0.875rem; color: #6b7280">Admin User</span>
+                <div class="user-avatar">A</div>
+            </div>
+        </div>
+
+        <div class="page-content">
+            <h2 class="page-title">Settings</h2>
+            
+            <div class="settings-section">
+                <h3 class="settings-title">Store Information</h3>
+                <div class="settings-grid">
+                    <div class="form-group">
+                        <label class="form-label">Store Name</label>
+                        <input type="text" class="form-input" id="storeName" value="NutriStop">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Contact Email</label>
+                        <input type="email" class="form-input" id="contactEmail" value="info@nutristop.com">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Phone Number</label>
+                        <input type="tel" class="form-input" id="phoneNumber" value="+91 98765 43210">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Currency</label>
+                        <select class="form-select" id="currency">
+                            <option value="INR">INR (₹)</option>
+                            <option value="USD">USD ($)</option>
+                            <option value="EUR">EUR (€)</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <div class="settings-section">
+                <h3 class="settings-title">Shipping Settings</h3>
+                <div class="settings-grid">
+                    <div class="form-group">
+                        <label class="form-label">Free Shipping Threshold (₹)</label>
+                        <input type="number" class="form-input" id="freeShipping" value="500">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Standard Shipping Cost (₹)</label>
+                        <input type="number" class="form-input" id="shippingCost" value="50">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Express Shipping Cost (₹)</label>
+                        <input type="number" class="form-input" id="expressShipping" value="150">
+                    </div>
+                </div>
+            </div>
+
+            <div class="settings-section">
+                <h3 class="settings-title">Tax Settings</h3>
+                <div class="settings-grid">
+                    <div class="form-group">
+                        <label class="form-label">Tax Rate (%)</label>
+                        <input type="number" class="form-input" id="taxRate" value="5" step="0.1">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Tax Included in Price</label>
+                        <select class="form-select" id="taxIncluded">
+                            <option value="yes">Yes</option>
+                            <option value="no">No</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <div class="settings-section">
+                <h3 class="settings-title">Notification Settings</h3>
+                <div class="settings-grid">
+                    <div class="form-group">
+                        <label class="form-label">Order Notifications</label>
+                        <select class="form-select" id="orderNotifications">
+                            <option value="enabled">Enabled</option>
+                            <option value="disabled">Disabled</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Low Stock Alerts</label>
+                        <select class="form-select" id="lowStockAlerts">
+                            <option value="enabled">Enabled</option>
+                            <option value="disabled">Disabled</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Low Stock Threshold</label>
+                        <input type="number" class="form-input" id="lowStockThreshold" value="50">
+                    </div>
+                </div>
+            </div>
+
+            <div class="settings-section">
+                <h3 class="settings-title">Security Settings</h3>
+                <div class="settings-grid">
+                    <div class="form-group">
+                        <label class="form-label">Change Password</label>
+                        <input type="password" class="form-input" id="currentPassword" placeholder="Current Password">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">New Password</label>
+                        <input type="password" class="form-input" id="newPassword" placeholder="New Password">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Confirm New Password</label>
+                        <input type="password" class="form-input" id="confirmPassword" placeholder="Confirm New Password">
+                    </div>
+                </div>
+                <button class="btn-save" style="margin-top: 1rem; max-width: 200px;" onclick="changePassword()">
+                    Change Password
+                </button>
+            </div>
+
+            <button class="btn-save" id="saveSettingsBtn">Save All Settings</button>
+        </div>
+    </div>
+
+    <script src="/admin/admin-data.js"></script>
+    <script>
+    // Use the port your Flask server is actually running on
+    const API_BASE_URL = "http://127.0.0.1:5000/api"; 
+
+    // 1. Load Settings from DB
+    async function initSettings() {
+        const token = localStorage.getItem("token");
+        // 1. Load the Logo from CONFIG
+    const sidebarLogo = document.getElementById("adminLogo");
+    if (sidebarLogo && typeof CONFIG !== 'undefined' && CONFIG.LOGO_URL) {
+        sidebarLogo.src = CONFIG.LOGO_URL;
+        sidebarLogo.style.display = 'block';
+    }
+        
+        // Use the same logic as admin-common.js
+        if (!token) { 
+            window.location.href = "/"; 
+            return; 
+        }
+
+        try {
+            // Note: Ensure your settings route exists in Flask or this will 404
+            const res = await fetch(`${API_BASE_URL}/settings/`, {
+                headers: { "Authorization": `Bearer ${token}` }
+            });
+            
+            if (res.ok) {
+                const settings = await res.json();
+                Object.keys(settings).forEach(key => {
+                    const element = document.getElementById(key);
+                    if (element) {
+                        element.value = settings[key];
+                    }
+                });
+            }
+        } catch (err) {
+            console.warn("Settings API not found or unreachable. Default values kept.");
+        }
+    }
+
+    // 2. Save General Settings (Store, Shipping, etc.)
+    document.getElementById('saveSettingsBtn').addEventListener('click', async function() {
+        const token = localStorage.getItem("token");
+        const payload = {};
+        
+        // Exclude password fields from the general settings save
+        const inputs = document.querySelectorAll('.form-input:not([type="password"]), .form-select');
+        
+        inputs.forEach(input => {
+            if (input.id) {
+                payload[input.id] = input.value;
+            }
+        });
+
+        try {
+            const res = await fetch(`${API_BASE_URL}/settings/`, {
+                method: "POST",
+                headers: { 
+                    "Content-Type": "application/json",
+                    "Authorization": `Bearer ${token}` 
+                },
+                body: JSON.stringify(payload)
+            });
+
+            if (res.ok) {
+                alert('All settings saved successfully!');
+            } else {
+                alert('Failed to save settings.');
+            }
+        } catch (err) {
+            alert('Error connecting to server.');
+        }
+    });
+
+    // 3. Change Password Logic
+    async function changePassword() {
+        const token = localStorage.getItem("token");
+        const newPass = document.getElementById('newPassword').value;
+        const confirm = document.getElementById('confirmPassword').value;
+
+        // Validation
+        if (!newPass) { 
+            alert("Please enter a new password"); 
+            return; 
+        }
+        if (newPass.length < 6) {
+            alert("Password must be at least 6 characters long");
+            return;
+        }
+        if (newPass !== confirm) { 
+            alert("New passwords do not match!"); 
+            return; 
+        }
+
+        try {
+            const res = await fetch(`${API_BASE_URL}/auth/change-password`, {
+                method: "POST",
+                headers: { 
+                    "Content-Type": "application/json",
+                    "Authorization": `Bearer ${token}` 
+                },
+                body: JSON.stringify({ new_password: newPass })
+            });
+
+            const data = await res.json();
+
+            if (res.ok) {
+                alert("Password updated successfully! Please use your new password next time you log in.");
+                // Clear the fields
+                document.getElementById('currentPassword').value = '';
+                document.getElementById('newPassword').value = '';
+                document.getElementById('confirmPassword').value = '';
+            } else {
+                alert(data.message || "Failed to update password.");
+            }
+        } catch (err) {
+            console.error("Error:", err);
+            alert("Failed to connect to the authentication server.");
+        }
+    }
+
+    // Run initialization
+    document.addEventListener("DOMContentLoaded", initSettings);
+</script>
+</body>
+</html>

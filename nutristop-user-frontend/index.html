@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NutriStop - Pure Amla. Pure Health.</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <script src="config.js"></script>
+    <style>
+
+        /* 1. Reset Desktop Visibility */
+.main-nav {
+    display: block !important; /* Ensure it's not hidden on desktop */
+}
+
+.main-nav ul {
+    display: flex;
+    list-style: none;
+    gap: 25px;
+}
+
+/* 2. Fix the Hamburger Logic */
+.menu-toggle {
+    display: none; /* Hide hamburger on desktop */
+}
+
+/* 3. Mobile Transitions (Below 1156px) */
+@media (max-width: 1156px) {
+    .menu-toggle {
+        display: block !important; /* Show hamburger on mobile */
+    }
+
+    .main-nav {
+        display: none !important; /* Hide links on mobile until 'active' class is added */
+        position: absolute;
+        top: 70px;
+        left: 0;
+        width: 100%;
+        background: white;
+        flex-direction: column;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        z-index: 1000;
+    }
+
+    /* This class is added by JavaScript when clicking the hamburger */
+    .main-nav.active {
+        display: flex !important;
+    }
+
+    .main-nav ul {
+        flex-direction: column;
+        width: 100%;
+    }
+
+    .main-nav li {
+        border-bottom: 1px solid #eee;
+        width: 100%;
+    }
+
+    .main-nav a {
+        padding: 15px 25px;
+        display: block;
+    }
+}
+    /* --- 1. Hero Slider Management --- */
+    .hero-banner-container {
+        position: relative;
+        overflow: hidden;
+        height: 450px;
+        margin-bottom: 30px;
+        border-radius: 15px;
+    }
+    
+    .hero-banner {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-size: cover;
+        background-position: center;
+        opacity: 0;
+        transition: opacity 0.8s ease-in-out;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        flex-direction: column;
+        color: white;
+    }
+    
+    .hero-banner.active {
+        opacity: 1;
+        z-index: 1;
+    }
+
+    .hero-content-box {
+        background-color: rgba(255, 255, 255, 0.9);
+        padding: 30px;
+        border-radius: 10px;
+        max-width: 600px;
+        color: #166534;
+    }
+
+    .hero-banner h1 { font-size: 2.5rem; margin-bottom: 15px; }
+    
+    .hero-banner-dots {
+        position: absolute;
+        bottom: 20px;
+        width: 100%;
+        text-align: center;
+        z-index: 5;
+    }
+
+    .hero-banner-dots span {
+        display: inline-block;
+        width: 12px;
+        height: 12px;
+        margin: 0 6px;
+        background-color: rgba(255, 255, 255, 0.5);
+        border-radius: 50%;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+    .hero-banner-dots span.active {
+        background-color: #ffffff;
+        transform: scale(1.2);
+    }
+
+    /* --- 2. Category Card Styling --- */
+    .category-card img {
+        width: 100%;
+        height: 200px;
+        object-fit: cover;
+    }
+
+    /* --- 3. User Menu & Dropdown --- */
+    .user-menu-wrapper {
+        position: relative;
+        display: inline-block;
+        padding-bottom: 15px; /* Bridge to dropdown */
+        margin-bottom: -15px;
+    }
+    
+    .user-menu-wrapper::after {
+        content: "";
+        position: absolute;
+        width: 100%;
+        height: 20px;
+        bottom: -20px;
+        left: 0;
+    }
+
+    .user-dropdown {
+        display: none;
+        position: absolute;
+        right: 0;
+        top: 100%;
+        background-color: white;
+        min-width: 160px;
+        box-shadow: 0px 8px 16px rgba(0,0,0,0.1);
+        z-index: 1000;
+        border-radius: 8px;
+        border: 1px solid #eee;
+    }
+
+    .user-dropdown a {
+        color: #333;
+        padding: 12px 16px;
+        text-decoration: none;
+        display: block;
+        font-size: 0.9rem;
+        transition: background 0.2s;
+    }
+
+    .user-dropdown a:hover {
+        background-color: #f8f9fa;
+    }
+
+    .user-menu-wrapper:hover .user-dropdown {
+        display: block;
+    }
+
+    .logout-text {
+        color: #dc2626 !important;
+        font-weight: bold;
+    }
+
+    /* --- COMPACT PRODUCT CARD LAYOUT --- */
+.product-card {
+    display: flex;
+    flex-direction: column;
+    padding: 15px;
+    height: 100%;
+    text-align: center;
+    background: #fff;
+    border-radius: 12px;
+    transition: transform 0.3s;
+    border: 1px solid #eee;
+}
+
+.product-img {
+    width: 100%;
+    height: 180px;
+    object-fit: contain;
+    margin-bottom: 10px;
+}
+
+.product-info {
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+}
+
+.product-info h3 {
+    font-size: 1rem;
+    color: #333;
+    margin-bottom: 8px;
+    height: 2.4em; /* Limits title to 2 lines */
+    overflow: hidden;
+}
+
+.price-tag {
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: #166534;
+    margin: 5px 0 15px 0 !important;
+    display: block;
+}
+
+/* THE BUTTON ROW */
+.product-actions {
+    display: flex !important;
+    flex-direction: row !important;
+    gap: 8px;
+    margin-top: auto;
+    width: 100%;
+}
+
+.btn-add-cart, .btn-buy-now {
+    flex: 1; 
+    padding: 10px 5px;
+    font-size: 0.8rem;
+    border-radius: 6px;
+    cursor: pointer;
+    border: none;
+}
+
+.btn-add-cart {
+    background: #f0fdf4;
+    color: #166534;
+    border: 1px solid #166534;
+}
+
+.btn-add-cart:hover {
+    background: #dcfce7;
+}
+
+.btn-buy-now {
+    background: #166534;
+    color: white;
+}
+
+.btn-buy-now:hover {
+    background: #14532d;
+    transform: translateY(-1px);
+}
+
+    .btn-add-cart, .btn-buy-now {
+        flex: 1; /* Equal width */
+        padding: 12px 2px;
+        border-radius: 6px;
+        font-size: 0.85rem;
+        font-weight: 600;
+        cursor: pointer;
+        border: none;
+        transition: 0.3s;
+    }
+
+    .btn-add-cart {
+        background: #e8f5e9;
+        color: #2e7d32;
+        border: 1px solid #2e7d32;
+    }
+
+    .btn-add-cart:hover {
+        background: #dceddd;
+    }
+
+    .btn-buy-now {
+        background: #2e7d32;
+        color: white;
+    }
+
+    .btn-buy-now:hover {
+        background: #1b5e20;
+        transform: translateY(-2px);
+    }
+
+    /* Homepage Wishlist Styling */
+.product-image-container { position: relative; }
+
+.wishlist-btn {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: rgba(255, 255, 255, 0.9);
+    border: none;
+    border-radius: 50%;
+    width: 35px;
+    height: 35px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    z-index: 10;
+    transition: 0.3s;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    color: #666;
+}
+
+.wishlist-btn:hover { transform: scale(1.1); color: #dc2626; }
+.wishlist-btn.active { color: #dc2626; }
+
+    /* --- OFFERS SECTION STYLE --- */
+.offers-banner-wrapper {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.offer-card {
+    border-radius: 15px;
+    padding: 40px;
+    color: white;
+    display: flex;
+    align-items: center;
+    min-height: 250px;
+    transition: transform 0.3s ease;
+}
+
+.offer-card:hover { transform: scale(1.02); }
+
+.sale-card {
+    background: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3)), url('assets/AmlaMurabba2.jpg');
+    background-size: cover;
+}
+
+.combo-card {
+    background: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3)), url('assets/AmlaCandies.jpg');
+    background-size: cover;
+}
+
+.offer-text .badge {
+    background: #dc2626;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: bold;
+    text-transform: uppercase;
+}
+
+/* Top Promo Bar */
+.promo-banner {
+    background: linear-gradient(90deg, #10b981, #059669);
+    color: white;
+    text-align: center;
+    padding: 10px;
+    font-size: 14px;
+    font-weight: bold;
+    letter-spacing: 0.5px;
+}
+
+/* Coupon section in Checkout */
+.coupon-wrapper {
+    background: #f3f4f6;
+    padding: 20px;
+    border-radius: 8px;
+    margin: 20px 0;
+}
+
+.coupon-input-group {
+    display: flex;
+    gap: 10px;
+}
+
+.coupon-input-group input {
+    flex: 1;
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    text-transform: uppercase;
+}
+
+.btn-apply {
+    background: #10b981;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.offer-text h2 { font-size: 2.2rem; margin: 10px 0; }
+.offer-text p { margin-bottom: 20px; font-size: 1.1rem; }
+
+@media (max-width: 768px) {
+    .offers-banner-wrapper { grid-template-columns: 1fr; }
+}
+
+    /* Mobile responsiveness for buttons */
+    @media (max-width: 480px) {
+        .product-actions {
+            flex-direction: column;
+        }
+    }
+</style>
+</head>
+<body id="home-page">
+    <div id="promo-banner" class="promo-banner" style="display: none;">
+    <span id="promo-text"></span>
+</div>
+
+<header class="main-header">
+    <div class="header-content">
+        <div class="logo">
+    <a href="index.html">
+        <img src="assets/logo.jpeg" alt="NutriStop Logo" class="logo-img"> 
+        NutriStop
+    </a>
+</div>
+        <nav class="main-nav" id="main-nav">
+            <ul>
+                <li><a href="index.html" class="active">Home</a></li>
+                <li><a href="shop.html">Shop</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="blog.html">Blog</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </nav>
+
+        <div class="nav-icons">
+            <a href="login.html" class="user-icon" id="login-link">👤 Login</a>
+            <a href="register.html" class="user-icon" id="register-link">👤 Register</a>
+
+            <div class="user-menu-wrapper" id="user-account-wrapper" style="display: none;">
+                <a href="#" class="user-icon" id="user-account">
+                    👤 <span id="username-display">Account</span>
+                </a>
+                <div class="user-dropdown">
+                    <a href="profile.html">My Profile</a>
+                    <a href="wishlist.html">❤️ My Wishlist</a>
+                    <a href="my-orders.html">My Orders</a>
+                    <hr>
+                    <a href="#" id="logout-link">Logout</a>
+                </div>
+            </div>
+
+            <a href="cart.html" class="cart-icon">
+                <i class="fas fa-shopping-cart"></i>
+                <span class="cart-count" id="cart-counter">0</span>
+            </a>
+            
+            <button class="menu-toggle" id="menu-toggle">☰</button>
+        </div>
+    </div>
+</header>
+
+<main>
+    <section class="hero-section">
+        <div class="container hero-banner-container card" id="hero-slider-container">
+            <div class="hero-banner active" style="background-image: url('assets/AmlaCandies.jpg');" data-index="0">
+                <div class="hero-content-box">
+                    <h1>Pure Amla. Pure Health.</h1>
+                    <p>Discover the ancient secret to modern wellness with our pure Amla products.</p>
+                    <a href="shop.html" class="btn btn-primary">Shop Now</a>
+                </div>
+            </div>
+
+            <div class="hero-banner" style="background-image: url('assets/amlajuice.JPG');" data-index="1">
+                <div class="hero-content-box">
+                    <h1>Boost Immunity Daily</h1>
+                    <p>Start your day with the concentrated goodness of our Amla Juices.</p>
+                    <a href="shop.html?category=Amla Juice" class="btn btn-primary">Explore Juices</a>
+                </div>
+            </div>
+
+            <div class="hero-banner-dots" id="hero-banner-dots"></div>
+        </div>
+    </section>
+
+    <section class="category-section">
+    <div class="container">
+        <h2 style="text-align: center; margin-bottom: 30px;">Explore Categories</h2>
+        <div class="grid-4">
+            <div class="category-card card">
+                <img src="assets/AmlaJuice3.JPG" alt="Amla Juice">
+                <h3>Amla Juice</h3>
+                <a href="shop.html?category=Amla Juice">Shop Juice</a>
+            </div>
+
+            <div class="category-card card">
+                <img src="assets/AmlaMurabba2.jpg" alt="Amla Murabba">
+                <h3>Amla Murabba</h3>
+                <a href="shop.html?category=Amla Murabba">Shop Murabba</a>
+            </div>
+
+            <div class="category-card card">
+                <img src="assets/Candies.jpg" alt="Amla Candy">
+                <h3>Amla Candies</h3>
+                <a href="shop.html?category=Amla Candy">Shop Candies</a>
+            </div>
+
+            <!-- <div class="category-card card">
+                <img src="assets/AmlaSupari.jpg" alt="Amla Supari">
+                <h3>Amla Supari</h3>
+                <a href="shop.html?category=Amla Supari">Shop Supari</a>
+            </div> -->
+
+            <div class="category-card card">
+                <img src="assets/KesarElaichiGulkand2.jpg" alt="Gulkand Varieties">
+                <h3>Gulkand Varieties</h3>
+                <a href="shop.html?category=Gulkand">Shop Gulkand</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+    <section class="bestsellers-section" id="bestsellers-section">
+        <div class="container">
+            <h2 style="text-align: center; margin-bottom: 30px;">Our Best Sellers</h2>
+            <div class="grid-4" id="bestsellers-grid">
+                </div>
+            <div style="text-align: center; margin-top: 30px;">
+                <a href="shop.html" class="btn btn-secondary">View All Products</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="new-arrivals-section" id="new-arrivals-section" style="background-color: #f9fafb; padding: 60px 0;">
+    <div class="container">
+        <h2 style="text-align: center; margin-bottom: 30px;">New Arrivals</h2>
+        <div class="grid-4" id="new-arrivals-grid">
+            </div>
+    </div>
+</section>
+
+<section class="offers-section" style="padding: 60px 0;">
+    <div class="container">
+        <div id="home-offers-grid" class="offers-banner-wrapper">
+            <p style="text-align:center; width:100%;">Loading latest deals...</p>
+        </div>
+    </div>
+</section>
+
+    <section class="testimonial-section">
+        <div class="container">
+            <h2 style="text-align: center;">What Our Customers Say</h2>
+            <div class="testimonial-slider card">
+                <div class="testimonial-inner" id="testimonial-inner">
+                    <div class="testimonial-slide">
+                        <p>"NutriStop's Amla Juice is a game-changer! I feel more energetic."</p>
+                        <div class="author">- Priya S.</div>
+                    </div>
+                    <div class="testimonial-slide">
+                        <p>"The Amla Murabba tastes just like home. Highly recommended!"</p>
+                        <div class="author">- Rohan M.</div>
+                    </div>
+                </div>
+            </div>
+            <div class="slider-controls">
+                <button id="slider-prev">❮</button>
+                <button id="slider-next">❯</button>
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer class="main-footer">
+    <div class="container footer-bottom">
+       <p> &copy; 2025 NutriStop. All rights reserved. | Design and developed by <a href="https://indzone.in/"><b>Indzone.</b></a></p>
+    </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>

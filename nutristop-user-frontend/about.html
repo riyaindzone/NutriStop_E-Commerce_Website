@@ -1,0 +1,907 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About NutriStop - Our Story</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <script src="config.js"></script>
+    <style>
+    :root {
+        --color-light-green: #C8E6C9;
+        --color-pastel-green: #A5D6A7;
+        --color-dark-green: #388E3C;
+        --color-white: #FFFFFF;
+        --color-text-dark: #333333;
+        --color-shadow: rgba(0, 0, 0, 0.1);
+        --border-radius-base: 8px;
+        --transition-speed: 0.3s;
+    }
+
+    * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+    }
+
+    body {
+        font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        line-height: 1.6;
+        color: var(--color-text-dark);
+        background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+        min-height: 100vh;
+    }
+
+    .main-header {
+        background-color: var(--color-white);
+        box-shadow: 0 2px 8px var(--color-shadow);
+        position: sticky;
+        top: 0;
+        z-index: 100;
+    }
+
+    .header-content {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 15px 20px;
+        max-width: 1400px;
+        margin: 0 auto;
+    }
+
+    .logo a {
+        font-size: 1.8rem;
+        font-weight: 700;
+        color: var(--color-dark-green);
+        text-transform: uppercase;
+        text-decoration: none;
+        letter-spacing: 1px;
+    }
+
+    /* Style for links only when the menu is open */
+.main-nav.show ul {
+    padding: 20px;
+    list-style: none;
+}
+
+.main-nav.show li {
+    border-bottom: 1px solid #eee; /* Adds lines between options */
+    padding: 10px 0;
+}
+
+.main-nav.show a {
+    font-size: 1.1rem;
+    color: var(--color-dark-green);
+    display: block; /* Makes the whole area clickable */
+}
+
+    .main-nav ul {
+        list-style: none;
+        display: flex;
+        gap: 30px;
+    }
+
+    .main-nav a {
+        font-weight: 500;
+        padding: 8px 0;
+        position: relative;
+        text-decoration: none;
+        color: var(--color-text-dark);
+        transition: color var(--transition-speed);
+    }
+
+    .main-nav a::after {
+        content: '';
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        width: 0;
+        height: 3px;
+        background-color: var(--color-dark-green);
+        transition: width var(--transition-speed);
+    }
+
+    .main-nav a:hover::after,
+    .main-nav a.active::after {
+        width: 100%;
+    }
+
+    .cart-icon {
+        position: relative;
+        font-size: 1.5rem;
+        cursor: pointer;
+        text-decoration: none;
+    }
+
+    .cart-count {
+        position: absolute;
+        top: -8px;
+        right: -10px;
+        background-color: var(--color-dark-green);
+        color: var(--color-white);
+        border-radius: 50%;
+        padding: 3px 7px;
+        font-size: 0.7rem;
+        font-weight: 700;
+    }
+
+    .menu-toggle {
+        display: none;
+    }
+
+    .container {
+        max-width: 1400px;
+        margin: 0 auto;
+        padding: 0 20px;
+    }
+
+    main {
+        padding: 40px 0;
+    }
+
+    /* Hero Section */
+    .hero-about {
+        background: linear-gradient(135deg, var(--color-dark-green) 0%, #2a692e 100%);
+        padding: 80px 20px;
+        text-align: center;
+        margin-bottom: 60px;
+        border-radius: 20px;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .hero-about::before {
+        content: '';
+        position: absolute;
+        top: -50%;
+        right: -10%;
+        width: 500px;
+        height: 500px;
+        background: rgba(255, 255, 255, 0.1);
+        border-radius: 50%;
+    }
+
+    .hero-about::after {
+        content: '';
+        position: absolute;
+        bottom: -30%;
+        left: -5%;
+        width: 400px;
+        height: 400px;
+        background: rgba(255, 255, 255, 0.05);
+        border-radius: 50%;
+    }
+
+    .hero-about h1 {
+        font-size: 3.5rem;
+        color: var(--color-white);
+        margin-bottom: 20px;
+        position: relative;
+        z-index: 1;
+        text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+    }
+
+    .hero-about p {
+        font-size: 1.3rem;
+        color: var(--color-light-green);
+        max-width: 700px;
+        margin: 0 auto;
+        position: relative;
+        z-index: 1;
+    }
+
+    /* Story Section */
+    .about-section {
+        margin-bottom: 80px;
+    }
+
+    .story-block {
+        display: flex;
+        gap: 50px;
+        align-items: center;
+        margin-bottom: 60px;
+        background: var(--color-white);
+        padding: 40px;
+        border-radius: 20px;
+        box-shadow: 0 10px 30px var(--color-shadow);
+        transition: transform var(--transition-speed);
+    }
+
+    .story-block:hover {
+        transform: translateY(-5px);
+    }
+
+    .story-block:nth-child(even) {
+        flex-direction: row-reverse;
+    }
+
+    .story-block img {
+        width: 45%;
+        height: 400px;
+        object-fit: cover;
+        border-radius: 15px;
+        box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+    }
+
+    .story-text {
+        width: 55%;
+    }
+
+    .story-text h2 {
+        font-size: 2.5rem;
+        color: var(--color-dark-green);
+        margin-bottom: 20px;
+        position: relative;
+        padding-bottom: 15px;
+    }
+
+    .story-text h2::after {
+        content: '';
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        width: 80px;
+        height: 4px;
+        background: linear-gradient(90deg, var(--color-dark-green), var(--color-pastel-green));
+        border-radius: 2px;
+    }
+
+    .story-text p {
+        font-size: 1.1rem;
+        line-height: 1.8;
+        color: #555;
+        margin-bottom: 15px;
+    }
+
+    /* Values Section */
+    .values-section {
+        background: var(--color-white);
+        padding: 60px 40px;
+        border-radius: 20px;
+        margin-bottom: 60px;
+        box-shadow: 0 10px 30px var(--color-shadow);
+    }
+
+    .values-section h2 {
+        text-align: center;
+        font-size: 2.8rem;
+        color: var(--color-dark-green);
+        margin-bottom: 50px;
+    }
+
+    .values-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 30px;
+    }
+
+    .value-card {
+        text-align: center;
+        padding: 30px;
+        background: linear-gradient(135deg, var(--color-light-green), #e8f5e9);
+        border-radius: 15px;
+        transition: all var(--transition-speed);
+        border: 2px solid transparent;
+    }
+
+    .value-card:hover {
+        transform: translateY(-10px);
+        border-color: var(--color-dark-green);
+        box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+    }
+
+    .value-icon {
+        font-size: 4rem;
+        margin-bottom: 20px;
+    }
+
+    .value-card h3 {
+        font-size: 1.5rem;
+        color: var(--color-dark-green);
+        margin-bottom: 15px;
+    }
+
+    .value-card p {
+        color: #555;
+        line-height: 1.6;
+    }
+
+    /* Mission & Vision */
+    .mission-vision {
+        background: linear-gradient(135deg, var(--color-pastel-green) 0%, var(--color-light-green) 100%);
+        padding: 80px 40px;
+        border-radius: 20px;
+        margin-bottom: 60px;
+    }
+
+    .mission-vision h2 {
+        text-align: center;
+        font-size: 2.8rem;
+        color: var(--color-dark-green);
+        margin-bottom: 50px;
+    }
+
+    .vision-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 40px;
+        max-width: 1200px;
+        margin: 0 auto;
+    }
+
+    .vision-item {
+        background: var(--color-white);
+        padding: 40px;
+        border-radius: 15px;
+        box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+        position: relative;
+        overflow: hidden;
+        transition: all var(--transition-speed);
+    }
+
+    .vision-item::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 5px;
+        background: linear-gradient(90deg, var(--color-dark-green), var(--color-pastel-green));
+    }
+
+    .vision-item:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+    }
+
+    .vision-item h3 {
+        font-size: 2rem;
+        color: var(--color-dark-green);
+        margin-bottom: 20px;
+        display: flex;
+        align-items: center;
+        gap: 15px;
+    }
+
+    .vision-item h3::before {
+        content: '🎯';
+        font-size: 2.5rem;
+    }
+
+    .vision-item:nth-child(2) h3::before {
+        content: '🌟';
+    }
+
+    .vision-item p {
+        font-size: 1.1rem;
+        line-height: 1.8;
+        color: #555;
+    }
+
+    /* Team Section */
+    .team-section {
+        background: var(--color-white);
+        padding: 60px 40px;
+        border-radius: 20px;
+        margin-bottom: 60px;
+        box-shadow: 0 10px 30px var(--color-shadow);
+    }
+
+    .team-section h2 {
+        text-align: center;
+        font-size: 2.8rem;
+        color: var(--color-dark-green);
+        margin-bottom: 50px;
+    }
+
+    .team-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 40px;
+    }
+
+    .team-member {
+        text-align: center;
+        transition: transform var(--transition-speed);
+    }
+
+    .team-member:hover {
+        transform: translateY(-10px);
+    }
+
+    .team-photo {
+        width: 200px;
+        height: 200px;
+        border-radius: 50%;
+        margin: 0 auto 20px;
+        background: linear-gradient(135deg, var(--color-pastel-green), var(--color-light-green));
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 5rem;
+        box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+        border: 5px solid var(--color-white);
+        position: relative;
+    }
+
+    .team-photo::after {
+        content: '';
+        position: absolute;
+        inset: -8px;
+        border-radius: 50%;
+        border: 3px solid var(--color-dark-green);
+        opacity: 0;
+        transition: opacity var(--transition-speed);
+    }
+
+    .team-member:hover .team-photo::after {
+        opacity: 1;
+    }
+
+    .team-member h4 {
+        font-size: 1.4rem;
+        color: var(--color-dark-green);
+        margin-bottom: 8px;
+    }
+
+    .team-member p {
+        color: #666;
+        font-style: italic;
+    }
+
+    /* Stats Section */
+    .stats-section {
+        background: linear-gradient(135deg, var(--color-dark-green), #2a692e);
+        padding: 60px 40px;
+        border-radius: 20px;
+        margin-bottom: 60px;
+    }
+
+    .stats-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 40px;
+        text-align: center;
+    }
+
+    .stat-item {
+        color: var(--color-white);
+    }
+
+    .stat-number {
+        font-size: 3.5rem;
+        font-weight: 700;
+        margin-bottom: 10px;
+        display: block;
+        color: var(--color-light-green);
+    }
+
+    .stat-label {
+        font-size: 1.2rem;
+        opacity: 0.9;
+    }
+
+    /* Footer */
+    .main-footer {
+        background-color: var(--color-dark-green);
+        color: var(--color-white);
+        padding: 30px 20px;
+        margin-top: 60px;
+        text-align: center;
+        border-radius: 20px 20px 0 0;
+    }
+
+    /* Add this inside your <style> tag */
+.user-menu-wrapper {
+    position: relative;
+    display: inline-block;
+    padding-bottom: 10px; /* Bridge to the menu */
+}
+
+.user-dropdown {
+    display: none;
+    position: absolute;
+    right: 0;
+    top: 100%; 
+    background-color: white;
+    min-width: 160px;
+    box-shadow: 0px 8px 16px rgba(0,0,0,0.1);
+    z-index: 1000;
+    border-radius: 8px;
+    border: 1px solid #eee;
+}
+
+.user-dropdown a {
+    color: #333;
+    padding: 12px 16px;
+    text-decoration: none;
+    display: block;
+    font-size: 0.9rem;
+}
+
+.user-dropdown a:hover {
+    background-color: #f8f9fa;
+}
+
+.user-menu-wrapper:hover .user-dropdown {
+    display: block;
+}
+
+.logout-text {
+    color: #dc2626 !important;
+    font-weight: bold;
+}
+
+    /* Responsive */
+    @media (max-width: 992px) {
+        .story-block,
+        .story-block:nth-child(even) {
+    flex-direction: column;
+        }
+
+        .story-block img,
+        .story-text {
+    width: 100%;
+        }
+
+        .vision-grid {
+    grid-template-columns: 1fr;
+        }
+
+        .hero-about h1 {
+    font-size: 2.5rem;
+        }
+    }
+
+    @media (max-width: 768px) {
+    /* The Nav Container */
+    .main-nav {
+        display: none; /* Hidden by default */
+        position: absolute;
+        top: 100%; /* Sits right under the header */
+        left: 0;
+        width: 100%;
+        background-color: var(--color-white);
+        box-shadow: 0 5px 10px rgba(0,0,0,0.1);
+        padding: 20px 0;
+        z-index: 1000;
+    }
+
+    /* When Toggle is Clicked */
+    .main-nav.show {
+        display: block !important;
+    }
+
+    /* The List Alignment */
+    .main-nav ul {
+        flex-direction: column; /* Stack vertically */
+        align-items: center;    /* Center horizontally */
+        gap: 15px;              /* Space between options */
+        width: 100%;
+    }
+
+    .main-nav li {
+        width: 100%;
+        text-align: center;    /* Ensures text is centered */
+    }
+
+    /* The Links Style */
+    .main-nav a {
+        display: block;
+        padding: 12px;
+        color: var(--color-dark-green) !important; /* Force green color */
+        font-weight: 600;
+        font-size: 1.1rem;
+        width: 100%;
+    }
+
+    /* Remove the underline animation for mobile to keep it clean */
+    .main-nav a::after {
+        display: none;
+    }
+
+    /* Style for the active link in mobile */
+    .main-nav a.active {
+        background-color: var(--color-light-green);
+        color: var(--color-dark-green);
+    }
+}
+
+    
+    @media (max-width: 500px) {
+        .stats-grid {
+    grid-template-columns: 1fr; /* Force single column to give space to numbers like '50K+' */
+        }
+    }
+    </style>
+</head>
+<body id="about-page">
+    <header class="main-header">
+    <div class="header-content">
+        <div class="logo">
+    <a href="index.html">
+    <img src="assets/logo.jpeg" alt="NutriStop Logo" class="logo-img"> 
+    NutriStop
+        </a>
+        </div>
+        <nav class="main-nav">
+    <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="shop.html">Shop</a></li>
+        <li><a href="about.html" class="active">About</a></li>
+        <li><a href="blog.html">Blog</a></li>
+        <li><a href="contact.html">Contact</a></li>
+    </ul>
+        </nav>
+        <div class="nav-icons">
+    <div id="guest-nav-items" style="display: flex; gap: 15px;">
+        <a href="login.html" class="user-icon">👤 Login</a>
+        <a href="register.html" class="user-icon">👤 Register</a>
+    </div>
+
+    <div class="user-menu-wrapper" id="user-account-wrapper" style="display: none;">
+        <a href="#" class="user-icon" id="user-account">
+            👤 <span id="username-display"></span>
+        </a>
+        <div class="user-dropdown">
+            <a href="profile.html">My Profile</a>
+            <a href="wishlist.html">My Wishlist ❤️</a>
+            <a href="my-orders.html">My Orders</a>
+            <hr style="border: 0; border-top: 1px solid #eee; margin: 0;">
+            <a href="#" id="logout-link" class="logout-text">Logout</a>
+        </div>
+    </div>
+
+    <a href="cart.html" class="cart-icon" aria-label="View shopping cart">
+    <i class="fas fa-shopping-cart"></i> 
+    <span class="cart-count" id="cart-counter" style="display: none;">0</span>
+</a>
+    
+    <button class="menu-toggle" aria-label="Toggle navigation menu">
+        &#9776;
+    </button>
+</div>
+    </div>
+    </header>
+
+    <main>
+    <div class="container">
+    <div class="hero-about">
+    <h1>The NutriStop Story</h1>
+    <p>Rooted in Tradition, Growing Towards Wellness</p>
+        </div>
+
+    <section class="about-section">
+    <div class="story-block">
+        <img src="https://images.unsplash.com/photo-1464226184884-fa280b87c399?w=800" alt="Lush green amla farm">
+        <div class="story-text">
+    <h2>Our Humble Beginning</h2>
+    <p>NutriStop was founded on a simple belief: that the most potent health secrets are found in nature. Our journey began on a small family farm dedicated exclusively to cultivating the finest quality <strong>Amla (Indian Gooseberry)</strong>, a fruit revered in Ayurveda for thousands of years.</p>
+    <p>We saw a gap in the market for pure, unadulterated amla products, free from artificial additives. That realization sparked the creation of our very first product, the Classic Amla Candy, which remains a customer favorite to this day.</p>
+        </div>
+    </div>
+
+    <div class="story-block">
+        <img src="https://images.unsplash.com/photo-1595855759920-86582396756e?w=800" alt="Traditional processing methods">
+        <div class="story-text">
+    <h2>Commitment to Purity </h2>
+    <p>We combine traditional processing methods with modern quality control to ensure every product retains the maximum nutritional value of the amla berry. From our slow-cooked Murabba to our flash-pasteurized Juice, purity is our promise.</p>
+    <p>Our commitment extends beyond taste and nutrition; it's about ethical sourcing and sustainable farming practices that respect the land and its bounty. Every amla berry is handpicked at peak ripeness to ensure optimal flavor and health benefits.</p>
+        </div>
+    </div>
+        </section>
+
+    <section class="values-section">
+    <h2>Our Core Values</h2>
+    <div class="values-grid">
+        <div class="value-card">
+    <div class="value-icon">🌱</div>
+    <h3>Natural Purity</h3>
+    <p>We never compromise on quality. Every product is made with 100% natural ingredients, free from artificial preservatives and additives.</p>
+        </div>
+        <div class="value-card">
+    <div class="value-icon">🤝</div>
+    <h3>Ethical Sourcing</h3>
+    <p>We work directly with local farmers, ensuring fair wages and sustainable farming practices that benefit entire communities.</p>
+        </div>
+        <div class="value-card">
+    <div class="value-icon">🔬</div>
+    <h3>Science-Backed</h3>
+    <p>Ancient wisdom meets modern science. Every product is tested for quality, potency, and safety in certified laboratories.</p>
+        </div>
+        <div class="value-card">
+    <div class="value-icon">♻️</div>
+    <h3>Sustainability</h3>
+    <p>From eco-friendly packaging to carbon-neutral shipping, we're committed to protecting the planet for future generations.</p>
+        </div>
+    </div>
+        </section>
+
+    <section class="mission-vision">
+    <h2>Our Mission & Vision</h2>
+    <div class="vision-grid">
+        <div class="vision-item">
+    <h3>Mission</h3>
+    <p>To deliver the highest quality, most natural Amla-based products to support the health and vitality of every customer, making ancient wellness practices accessible in the modern world. We strive to educate and empower people to make healthier choices through the power of nature.</p>
+        </div>
+        <div class="vision-item">
+    <h3>Vision</h3>
+    <p>To be the leading and most trusted brand for natural, single-ingredient wellness products, championing Amla as the ultimate superfood for a healthier world. We envision a future where holistic health is accessible to all, and where nature's gifts are respected and preserved.</p>
+        </div>
+    </div>
+        </section>
+
+    <section class="stats-section">
+    <div class="stats-grid">
+        <div class="stat-item">
+    <span class="stat-number">15+</span>
+    <span class="stat-label">Years of Excellence</span>
+        </div>
+        <div class="stat-item">
+    <span class="stat-number">50K+</span>
+    <span class="stat-label">Happy Customers</span>
+        </div>
+        <div class="stat-item">
+    <span class="stat-number">100%</span>
+    <span class="stat-label">Natural Products</span>
+        </div>
+        <div class="stat-item">
+    <span class="stat-number">200+</span>
+    <span class="stat-label">Partner Farms</span>
+        </div>
+    </div>
+        </section>
+
+    <section class="team-section">
+    <h2>Meet Our Team</h2>
+    <div class="team-grid">
+        <div class="team-member">
+    <div class="team-photo">👨‍🌾</div>
+    <h4>Rajesh Kumar</h4>
+    <p>Founder & Chief Farming Officer</p>
+        </div>
+        <div class="team-member">
+    <div class="team-photo">👩‍🔬</div>
+    <h4>Dr. Priya Sharma</h4>
+    <p>Head of Quality & Research</p>
+        </div>
+        <div class="team-member">
+    <div class="team-photo">👨‍💼</div>
+    <h4>Amit Patel</h4>
+    <p>Operations Director</p>
+        </div>
+        <div class="team-member">
+    <div class="team-photo">👩‍💻</div>
+    <h4>Sneha Reddy</h4>
+    <p>Customer Experience Lead</p>
+        </div>
+    </div>
+        </section>
+    </div>
+    </main>
+
+    <footer class="main-footer">
+    <div class="footer-bottom">
+        <p>&copy; 2025 NutriStop. All rights reserved.| Design and developed by <a href="https://indzone.in/"><b>Indzone.</b></a></p>   
+    </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+    // 1. Elements
+    const guestNav = document.getElementById('guest-nav-items');
+    const userNav = document.getElementById('user-account-wrapper');
+    const userDisplay = document.getElementById('username-display');
+    const logoutBtn = document.getElementById('logout-link');
+    const cartCounter = document.getElementById('cart-counter');
+
+    // 2. Auth Logic: Check for token and user data
+    const token = localStorage.getItem('nutristop_token') || localStorage.getItem('token');
+    const userData = localStorage.getItem('nutristop_user') || localStorage.getItem('user');
+
+    if (token) {
+        // Logged In: Hide Login/Register, Show Account
+        if (guestNav) guestNav.style.setProperty('display', 'none', 'important');
+        if (userNav) userNav.style.setProperty('display', 'inline-block', 'important');
+
+        if (userData) {
+            try {
+                const user = JSON.parse(userData);
+                userDisplay.textContent = user.name || user.username || "Account";
+            } catch (e) {
+                userDisplay.textContent = "Account";
+            }
+        }
+    } else {
+        // Logged Out: Show Login/Register, Hide Account
+        if (guestNav) guestNav.style.setProperty('display', 'flex', 'important');
+        if (userNav) userNav.style.setProperty('display', 'none', 'important');
+    }
+
+    // 3. Cart Counter Logic
+    const cart = JSON.parse(localStorage.getItem('nutristop_cart')) || [];
+    const count = cart.reduce((acc, item) => acc + item.quantity, 0);
+    if (count > 0 && cartCounter) {
+        cartCounter.textContent = count;
+        cartCounter.style.display = 'block';
+    }
+
+    // 4. Logout Logic
+    if (logoutBtn) {
+        logoutBtn.addEventListener('click', (e) => {
+            e.preventDefault();
+            localStorage.clear(); // Clears everything for a fresh state
+            window.location.href = 'index.html'; 
+        });
+    }
+
+    // 5. Mobile Menu Toggle
+    const menuToggle = document.querySelector('.menu-toggle');
+    const mainNav = document.querySelector('.main-nav');
+
+    if (menuToggle && mainNav) {
+        menuToggle.addEventListener('click', () => {
+            mainNav.classList.toggle('show');
+        });
+
+        document.querySelectorAll('.main-nav a').forEach(link => {
+            link.addEventListener('click', () => {
+                mainNav.classList.remove('show');
+            });
+        });
+    }
+
+    // 6. Stats Animation
+    const observerOptions = { threshold: 0.5 };
+    const statsObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                const statNumbers = entry.target.querySelectorAll('.stat-number');
+                statNumbers.forEach(stat => {
+                    const finalValue = stat.textContent;
+                    const numericValue = parseInt(finalValue.replace(/\D/g, ''));
+                    const suffix = finalValue.replace(/[0-9]/g, '');
+                    let current = 0;
+                    const increment = numericValue / 50;
+                    const timer = setInterval(() => {
+                        current += increment;
+                        if (current >= numericValue) {
+                            stat.textContent = finalValue;
+                            clearInterval(timer);
+                        } else {
+                            stat.textContent = Math.floor(current) + suffix;
+                        }
+                    }, 30);
+                });
+                statsObserver.unobserve(entry.target);
+            }
+        });
+    }, observerOptions);
+
+    const statsSection = document.querySelector('.stats-section');
+    if (statsSection) statsObserver.observe(statsSection);
+
+    // 7. Story Block Scroll Animation
+    const storyBlocks = document.querySelectorAll('.story-block');
+    const blockObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.style.transition = 'all 0.8s ease-out';
+                entry.target.style.opacity = '1';
+                entry.target.style.transform = 'translateY(0)';
+                blockObserver.unobserve(entry.target);
+            }
+        });
+    }, { threshold: 0.2 });
+
+    storyBlocks.forEach(block => {
+        block.style.opacity = '0';
+        block.style.transform = 'translateY(30px)';
+        blockObserver.observe(block);
+    });
+});
+    </script>
+    <script src="script.js"></script>
+</body>
+</html>

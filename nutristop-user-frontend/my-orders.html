@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Orders - NutriStop</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <script src="config.js"></script>
+    <style>
+
+        /* --- Responsive Navigation & Hamburger --- */
+.hamburger {
+    display: none; /* Hidden by default on desktop */
+    cursor: pointer;
+    font-size: 1.5rem;
+    background: none;
+    border: none;
+    color: #166534;
+}
+
+@media (max-width: 768px) {
+    .hamburger {
+        display: block; /* Show on mobile */
+    }
+
+    .main-nav {
+        position: fixed;
+        top: 0;
+        right: -100%; /* Hidden off-screen */
+        width: 70%;
+        height: 100vh;
+        background: white;
+        box-shadow: -5px 0 15px rgba(0,0,0,0.1);
+        transition: 0.3s ease-in-out;
+        z-index: 1000;
+        padding-top: 80px;
+    }
+
+    .main-nav.active {
+        right: 0; /* Slide in */
+    }
+
+    .main-nav ul {
+        flex-direction: column;
+        align-items: center;
+        gap: 25px;
+    }
+
+    /* Adjust Order Tracking for Mobile */
+    .tracking-wrapper {
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+    
+    .step {
+        width: 45%; /* Two icons per row on small screens */
+        margin-bottom: 10px;
+    }
+    
+    .tracking-wrapper::before {
+        display: none; /* Hide the line on mobile as steps wrap */
+    }
+}
+        /* Orders Page Specific Styles */
+        .orders-container {
+            max-width: 1000px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        .order-card {
+            border: 1px solid #eee;
+            margin-bottom: 30px;
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        .order-header {
+            background: #f9fafb;
+            padding: 15px 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #eee;
+        }
+
+        .order-status-badge {
+            background: #166534;
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: bold;
+        }
+
+        .tracking-wrapper {
+            display: flex;
+            justify-content: space-between;
+            margin: 30px 0;
+            position: relative;
+        }
+
+        .tracking-wrapper::before {
+            content: '';
+            position: absolute;
+            top: 15px;
+            left: 5%;
+            right: 5%;
+            height: 2px;
+            background: #ddd;
+            z-index: 1;
+        }
+
+        .step { position: relative; z-index: 2; text-align: center; width: 25%; }
+        .step-icon {
+            width: 30px; height: 30px; background: #ddd;
+            border-radius: 50%; margin: 0 auto 10px;
+            line-height: 30px; color: white; font-size: 14px;
+        }
+
+        .step.active .step-icon { background: #166534; }
+        .step-text { font-size: 12px; color: #666; font-weight: 600; }
+
+        .item-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 0;
+            border-bottom: 1px dashed #eee;
+        }
+
+        .order-total-amount {
+            text-align: right;
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: #166534;
+            margin-top: 15px;
+        }
+
+        .no-orders {
+            text-align: center;
+            padding: 60px 20px;
+        }
+    </style>
+</head>
+<body>
+
+<header class="main-header">
+    <div class="container header-content">
+        <div class="logo">
+            <a href="index.html">
+                <img src="assets/logo.jpeg" alt="NutriStop Logo" class="logo-img"> 
+                NutriStop
+            </a>
+        </div>
+
+        <button class="hamburger" id="hamburger-menu">☰</button>
+
+        <nav class="main-nav" id="nav-menu">
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="shop.html">Shop</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="blog.html">Blog</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </nav>
+
+        <div class="nav-icons">
+            <div id="guest-nav-items" style="display: flex; gap: 15px;">
+                <a href="login.html" class="user-icon">👤 Login</a>
+            </div>
+            <div class="user-menu-wrapper" id="user-account-wrapper" style="display: none;">
+                <a href="#" class="user-icon" id="user-account">
+                    👤 <span id="username-display"></span>
+                </a>
+                <div class="user-dropdown">
+                    <a href="profile.html">My Profile</a>
+                    <a href="wishlist.html">❤️ My Wishlist</a>
+                    <a href="my-orders.html">My Orders</a>
+                    <a href="#" id="logout-link">Logout</a>
+                </div>
+            </div>
+            <a href="cart.html" class="cart-icon"><i class="fas fa-shopping-cart"></i> <span class="cart-count" id="cart-counter">0</span></a>
+        </div>
+    </div>
+</header>
+
+<main class="container">
+    <div class="orders-container">
+        <h1>My Order History</h1>
+        <p>View your past orders and tracking status.</p>
+        <hr style="margin-bottom: 30px; border: 0; border-top: 1px solid #eee;">
+        
+        <div id="ordersList">
+            <p class="no-orders">Loading your orders...</p>
+        </div>
+    </div>
+</main>
+
+<footer class="main-footer">
+    <div class="container footer-bottom">
+        &copy; 2025 NutriStop. All rights reserved.
+    </div>
+</footer>
+
+<script src="script.js"></script>
+
+<script>
+    // --- 1. Hamburger Menu Toggle ---
+const hamburger = document.getElementById('hamburger-menu');
+const navMenu = document.getElementById('nav-menu');
+
+if (hamburger) {
+    hamburger.addEventListener('click', () => {
+        navMenu.classList.toggle('active');
+        hamburger.textContent = navMenu.classList.contains('active') ? '✕' : '☰';
+    });
+}
+
+// --- 2. Navbar & Auth Logic (Fixes "Admin" name bug) ---
+function updateNavbar() {
+    const token = localStorage.getItem('nutristop_token') || localStorage.getItem('token');
+    const userJson = localStorage.getItem('nutristop_user');
+    const guestItems = document.getElementById('guest-nav-items');
+    const userWrapper = document.getElementById('user-account-wrapper');
+    const usernameDisplay = document.getElementById('username-display');
+
+    if (token) {
+        guestItems.style.display = 'none';
+        userWrapper.style.display = 'flex';
+        
+        // Prioritize the fresh user object from the latest login/profile fetch
+        const userJson = localStorage.getItem('nutristop_user') || localStorage.getItem('user');
+        let nameToDisplay = "";
+
+        if (userJson) {
+            try {
+                const userData = JSON.parse(userJson);
+                nameToDisplay = userData.name || userData.username;
+            } catch (e) {
+                console.error("User data parse error", e);
+            }
+        }
+
+        // Final fallback if no JSON found
+        if (!nameToDisplay) {
+            nameToDisplay = localStorage.getItem('username') || "My Account";
+        }
+
+        if (usernameDisplay) {
+            usernameDisplay.textContent = nameToDisplay;
+        }
+    } else {
+        guestItems.style.display = 'flex';
+        userWrapper.style.display = 'none';
+    }
+}
+
+// Logout
+document.getElementById('logout-link')?.addEventListener('click', (e) => {
+    e.preventDefault();
+    localStorage.clear(); // Clears all "Admin" and "Test" confusion at once
+    window.location.href = 'login.html';
+});
+
+// --- 3. Fetch and Render Orders (Personal Numbering Only) ---
+async function fetchMyOrders() {
+    const token = localStorage.getItem('nutristop_token') || localStorage.getItem('token');
+    if (!token) {
+        window.location.href = 'login.html';
+        return;
+    }
+
+    try {
+        const response = await fetch(`http://127.0.0.1:5000/api/orders/my-orders?t=${new Date().getTime()}`, {
+            headers: { 'Authorization': `Bearer ${token}` }
+        });
+
+        const rawData = await response.json();
+        const container = document.getElementById('ordersList');
+        const orders = rawData.orders || rawData.data || (Array.isArray(rawData) ? rawData : []);
+
+        if (!response.ok || orders.length === 0) {
+            container.innerHTML = `
+                <div class="no-orders">
+                    <h3>No orders found.</h3>
+                    <p>When you place your first order, it will appear here!</p>
+                    <a href="shop.html" class="btn" style="background:#166534; color:white; padding:10px 20px; text-decoration:none; border-radius:5px; display:inline-block; margin-top:15px;">Start Shopping</a>
+                </div>`;
+            return;
+        }
+
+        // We use .reverse().map() if you want the newest order to be the highest number
+        // Or just .map() if you want them in the order they arrive
+        container.innerHTML = orders.map((order, index) => {
+            // This shows Order #1 for their first ever purchase, #2 for second, etc.
+            const personalOrderNum = index + 1; 
+
+            const itemsList = order.items || order.order_items || []; 
+            const orderStatus = (order.status || 'pending').toLowerCase();
+            const orderTotal = order.total_amount || order.total || 0;
+
+            const statuses = ['pending', 'processed', 'shipped', 'delivered'];
+            const currentStepIndex = statuses.indexOf(orderStatus);
+
+            return `
+                <div class="order-card">
+                    <div class="order-header">
+                        <div>
+                            <strong>Order #${personalOrderNum}</strong><br>
+                            <small>${order.created_at ? new Date(order.created_at).toLocaleDateString('en-IN') : 'Date N/A'}</small>
+                        </div>
+                        <span class="order-status-badge">${orderStatus.toUpperCase()}</span>
+                    </div>
+                    <div class="order-body" style="padding: 20px;">
+                        <div class="tracking-wrapper">
+                            <div class="step ${currentStepIndex >= 0 ? 'active' : ''}">
+                                <div class="step-icon"><i class="fas fa-box"></i></div>
+                                <div class="step-text">Pending</div>
+                            </div>
+                            <div class="step ${currentStepIndex >= 1 ? 'active' : ''}">
+                                <div class="step-icon"><i class="fas fa-cogs"></i></div>
+                                <div class="step-text">Processed</div>
+                            </div>
+                            <div class="step ${currentStepIndex >= 2 ? 'active' : ''}">
+                                <div class="step-icon"><i class="fas fa-truck"></i></div>
+                                <div class="step-text">Shipped</div>
+                            </div>
+                            <div class="step ${currentStepIndex >= 3 ? 'active' : ''}">
+                                <div class="step-icon"><i class="fas fa-check-circle"></i></div>
+                                <div class="step-text">Delivered</div>
+                            </div>
+                        </div>
+                        <div class="items-list" style="margin-top: 20px;">
+                            ${itemsList.map(item => `
+                                <div class="item-row">
+                                    <span>${item.product_name || item.name || 'Product'} (x${item.quantity})</span>
+                                    <span>₹${((item.price || 0) * (item.quantity || 1)).toFixed(2)}</span>
+                                </div>
+                            `).join('')}
+                        </div>
+                        <div class="order-total-amount">Total Paid: ₹${parseFloat(orderTotal).toFixed(2)}</div>
+                    </div>
+                </div>`;
+        }).join('');
+    } catch (error) {
+        console.error("Fetch Error:", error);
+        document.getElementById('ordersList').innerHTML = `<p>Error loading orders. Please try again later.</p>`;
+    }
+}
+
+// --- 4. RUN EVERYTHING ON LOAD ---
+document.addEventListener('DOMContentLoaded', () => {
+    updateNavbar();
+    fetchMyOrders(); 
+});
+</script>
+</body>
+</html>

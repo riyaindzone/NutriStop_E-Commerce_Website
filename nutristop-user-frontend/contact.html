@@ -1,0 +1,838 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us - NutriStop</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+     <script src="config.js"></script>
+    <style>
+        :root {
+            --color-light-green: #C8E6C9;
+            --color-pastel-green: #A5D6A7;
+            --color-dark-green: #388E3C;
+            --color-white: #FFFFFF;
+            --color-text-dark: #333333;
+            --color-shadow: rgba(0, 0, 0, 0.1);
+            --border-radius-base: 8px;
+            --transition-speed: 0.3s;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            line-height: 1.6;
+            color: var(--color-text-dark);
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+        }
+
+        .main-header {
+            background-color: var(--color-white);
+            box-shadow: 0 2px 8px var(--color-shadow);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 20px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        /* Auth UI Styling */
+.nav-icons { display: flex; align-items: center; gap: 20px; }
+.user-icon { text-decoration: none; color: var(--color-text-dark); font-weight: 500; font-size: 0.9rem; }
+.user-menu-wrapper { position: relative; cursor: pointer; }
+.user-dropdown {
+    display: none;
+    position: absolute;
+    right: 0;
+    top: 100%;
+    background: white;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    border-radius: 8px;
+    width: 150px;
+    padding: 10px;
+    z-index: 100;
+}
+.user-menu-wrapper:hover .user-dropdown { display: block; }
+.user-dropdown a { display: block; padding: 8px; text-decoration: none; color: #333; font-size: 0.9rem; transition: 0.3s; }
+.user-dropdown a:hover { color: var(--color-dark-green); background: #f5f5f5; }
+.user-dropdown hr { margin: 5px 0; border: 0; border-top: 1px solid #eee; }
+
+/* Ensure logo image looks right */
+.logo-img { height: 40px; border-radius: 5px; }
+
+        .logo a {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--color-dark-green);
+            text-transform: uppercase;
+            text-decoration: none;
+            letter-spacing: 1px;
+        }
+
+        .main-nav ul {
+            list-style: none;
+            display: flex;
+            gap: 30px;
+        }
+
+        .main-nav a {
+            font-weight: 500;
+            padding: 8px 0;
+            position: relative;
+            text-decoration: none;
+            color: var(--color-text-dark);
+            transition: color var(--transition-speed);
+        }
+
+        .main-nav a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 3px;
+            background-color: var(--color-dark-green);
+            transition: width var(--transition-speed);
+        }
+
+        .main-nav a:hover::after,
+        .main-nav a.active::after {
+            width: 100%;
+        }
+
+        .cart-icon {
+            position: relative;
+            font-size: 1.5rem;
+            cursor: pointer;
+            text-decoration: none;
+        }
+
+        .cart-count {
+            position: absolute;
+            top: -5px;
+            right: -8px;
+            background-color: var(--color-dark-green);
+            color: var(--color-white);
+            border-radius: 50%;
+            padding: 2px 6px;
+            font-size: 0.7rem;
+            font-weight: 700;
+        }
+
+        .menu-toggle {
+            display: none;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        main {
+            padding: 40px 0;
+        }
+
+        /* Hero Section */
+        .contact-hero {
+            background: linear-gradient(135deg, var(--color-dark-green) 0%, #2a692e 100%);
+            padding: 80px 20px;
+            text-align: center;
+            margin-bottom: 60px;
+            border-radius: 20px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .contact-hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -10%;
+            width: 500px;
+            height: 500px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+        }
+
+        .contact-hero h1 {
+            font-size: 3.5rem;
+            color: var(--color-white);
+            margin-bottom: 15px;
+            position: relative;
+            z-index: 1;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .contact-hero p {
+            font-size: 1.3rem;
+            color: var(--color-light-green);
+            position: relative;
+            z-index: 1;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Contact Methods */
+        .contact-methods {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin-bottom: 60px;
+        }
+
+        .method-card {
+            background: var(--color-white);
+            padding: 40px 30px;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 8px 25px var(--color-shadow);
+            transition: all var(--transition-speed);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .method-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, var(--color-dark-green), var(--color-pastel-green));
+        }
+
+        .method-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+        }
+
+        .method-icon {
+            font-size: 4rem;
+            margin-bottom: 20px;
+            display: block;
+        }
+
+        .method-card h3 {
+            font-size: 1.5rem;
+            color: var(--color-dark-green);
+            margin-bottom: 15px;
+        }
+
+        .method-card p {
+            color: #555;
+            font-size: 1.05rem;
+            line-height: 1.6;
+        }
+
+        .method-link {
+            color: var(--color-dark-green);
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-block;
+            margin-top: 10px;
+            transition: color var(--transition-speed);
+        }
+
+        .method-link:hover {
+            color: var(--color-pastel-green);
+        }
+
+        /* Main Contact Layout */
+        .contact-layout {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr;
+            gap: 40px;
+            margin-bottom: 60px;
+        }
+
+        .contact-form-section {
+            background: var(--color-white);
+            padding: 50px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px var(--color-shadow);
+        }
+
+        .contact-form-section h2 {
+            font-size: 2.5rem;
+            color: var(--color-dark-green);
+            margin-bottom: 30px;
+            position: relative;
+            padding-bottom: 15px;
+        }
+
+        .contact-form-section h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(90deg, var(--color-dark-green), var(--color-pastel-green));
+            border-radius: 2px;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--color-text-dark);
+            font-size: 1.05rem;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 15px 20px;
+            border: 2px solid #e0e0e0;
+            border-radius: 12px;
+            font-size: 1rem;
+            transition: all var(--transition-speed);
+            font-family: inherit;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            border-color: var(--color-dark-green);
+            outline: none;
+            box-shadow: 0 0 0 4px rgba(56, 142, 60, 0.1);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 150px;
+        }
+
+        .btn-primary {
+            background: var(--color-dark-green);
+            color: var(--color-white);
+            border: none;
+            padding: 15px 40px;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all var(--transition-speed);
+            display: inline-block;
+            margin-top: 10px;
+        }
+
+        .btn-primary:hover {
+            background: #2a692e;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(56, 142, 60, 0.3);
+        }
+
+        /* Contact Info Sidebar */
+        .contact-info-section {
+            background: linear-gradient(135deg, var(--color-pastel-green) 0%, var(--color-light-green) 100%);
+            padding: 50px 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px var(--color-shadow);
+        }
+
+        .contact-info-section h2 {
+            font-size: 2rem;
+            color: var(--color-dark-green);
+            margin-bottom: 20px;
+        }
+
+        .info-item {
+            background: var(--color-white);
+            padding: 25px;
+            border-radius: 15px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            transition: transform var(--transition-speed);
+        }
+
+        .info-item:hover {
+            transform: translateX(5px);
+        }
+
+        .info-item h3 {
+            color: var(--color-dark-green);
+            margin-bottom: 10px;
+            font-size: 1.3rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .info-item p {
+            color: #555;
+            margin: 5px 0;
+            font-size: 1.05rem;
+        }
+
+        /* Map Section */
+        .map-section {
+            background: var(--color-white);
+            padding: 50px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px var(--color-shadow);
+            margin-bottom: 60px;
+        }
+
+        .map-section h2 {
+            font-size: 2.5rem;
+            color: var(--color-dark-green);
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .map-container {
+            width: 100%;
+            height: 450px;
+            background: linear-gradient(135deg, var(--color-light-green), #e8f5e9);
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--color-dark-green);
+            font-size: 1.5rem;
+            font-weight: 600;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .map-container::before {
+            content: '📍';
+            position: absolute;
+            font-size: 8rem;
+            opacity: 0.2;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        /* FAQ Section */
+        .faq-section {
+            background: var(--color-white);
+            padding: 50px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px var(--color-shadow);
+            margin-bottom: 60px;
+        }
+
+        .faq-section h2 {
+            font-size: 2.5rem;
+            color: var(--color-dark-green);
+            margin-bottom: 40px;
+            text-align: center;
+        }
+
+        .faq-item {
+            margin-bottom: 20px;
+            border: 2px solid var(--color-light-green);
+            border-radius: 15px;
+            overflow: hidden;
+        }
+
+        .faq-question {
+            background: var(--color-light-green);
+            padding: 20px 25px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 600;
+            color: var(--color-dark-green);
+            transition: background var(--transition-speed);
+        }
+
+        .faq-question:hover {
+            background: var(--color-pastel-green);
+        }
+
+        .faq-question::after {
+            content: '+';
+            font-size: 1.5rem;
+            transition: transform var(--transition-speed);
+        }
+
+        .faq-question.active::after {
+            transform: rotate(45deg);
+        }
+
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+            background: var(--color-white);
+        }
+
+        .faq-answer.active {
+            max-height: 300px;
+        }
+
+        .faq-answer p {
+            padding: 20px 25px;
+            color: #555;
+            line-height: 1.7;
+        }
+
+        /* Footer */
+        .main-footer {
+            background-color: var(--color-dark-green);
+            color: var(--color-white);
+            padding: 30px 20px;
+            margin-top: 60px;
+            text-align: center;
+            border-radius: 20px 20px 0 0;
+        }
+
+        /* Responsive */
+        @media (max-width: 992px) {
+            .contact-layout {
+                grid-template-columns: 1fr;
+            }
+
+            .contact-hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .contact-methods {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .main-nav {
+                display: none;
+            }
+
+            .menu-toggle {
+                display: block;
+                font-size: 1.5rem;
+                background: none;
+                border: none;
+                cursor: pointer;
+                color: var(--color-dark-green);
+               
+            }
+
+            .contact-hero {
+                padding: 50px 20px;
+            }
+
+            .contact-hero h1 {
+                font-size: 2rem;
+            }
+
+            .contact-form-section,
+            .contact-info-section,
+            .map-section,
+            .faq-section {
+                padding: 30px 25px;
+            }
+
+            .map-container {
+                height: 300px;
+            }
+        }
+    </style>
+</head>
+<body id="contact-page">
+
+    <header class="main-header">
+        <div class="header-content">
+            <div class="logo">
+                <a href="index.html">
+                <img src="assets/logo.jpeg" alt="NutriStop Logo" class="logo-img"> 
+                NutriStop
+            </a>
+            </div>
+            <nav class="main-nav">
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="shop.html">Shop</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="blog.html">Blog</a></li>
+                    <li><a href="contact.html" class="active">Contact</a></li>
+                </ul>
+            </nav>
+            <div class="nav-icons">
+    <a href="login.html" class="user-icon" id="login-link">👤 Login</a>
+    <a href="register.html" class="user-icon" id="register-link">👤 Register</a>
+
+    <div class="user-menu-wrapper" id="user-account-wrapper" style="display: none;">
+        <a href="#" class="user-icon" id="user-account">
+            👤 <span id="username-display">Account</span>
+        </a>
+        <div class="user-dropdown">
+            <a href="profile.html">My Profile</a>
+            <a href="wishlist.html">❤️ My Wishlist</a>
+            <a href="my-orders.html">My Orders</a>
+            <hr>
+            <a href="#" id="logout-link">Logout</a>
+        </div>
+    </div>
+
+    <a href="cart.html" class="cart-icon" aria-label="View shopping cart">
+        <i class="fas fa-shopping-cart"></i><span class="cart-count">0</span>
+    </a>
+    
+    <button class="menu-toggle" id="menu-toggle" aria-label="Toggle navigation menu">
+        ☰
+    </button>
+</div>
+        </div>
+    </header>
+
+    <main>
+        <div class="container">
+            <!-- Hero Section -->
+            <div class="contact-hero">
+                <h1>Get in Touch</h1>
+                <p>We're here to help! Reach out to us with any questions, feedback, or concerns</p>
+            </div>
+
+            <!-- Contact Methods -->
+            <div class="contact-methods">
+                <div class="method-card">
+                    <span class="method-icon">📞</span>
+                    <h3>Call Us</h3>
+                    <p>Mon-Fri: 9:00 AM - 6:00 PM IST</p>
+                    <a href="tel:+919876543210" class="method-link">+91 98765 43210</a>
+                </div>
+
+                <div class="method-card">
+                    <span class="method-icon">✉️</span>
+                    <h3>Email Us</h3>
+                    <p>We'll respond within 24 hours</p>
+                    <a href="mailto:support@nutristop.com" class="method-link">support@nutristop.com</a>
+                </div>
+
+                <div class="method-card">
+                    <span class="method-icon">💬</span>
+                    <h3>Live Chat</h3>
+                    <p>Available during business hours</p>
+                    <a href="#" class="method-link">Start Chat</a>
+                </div>
+
+                <div class="method-card">
+                    <span class="method-icon">📱</span>
+                    <h3>WhatsApp</h3>
+                    <p>Quick support on the go</p>
+                    <a href="https://wa.me/919876543210" class="method-link">Message Us</a>
+                </div>
+            </div>
+
+            <!-- Contact Form & Info -->
+            <div class="contact-layout">
+                <section class="contact-form-section">
+                    <h2>Send Us a Message</h2>
+                    <form onsubmit="return handleSubmit(event)">
+                        <div class="form-group">
+                            <label for="name">Your Name</label>
+                            <input type="text" id="name" name="name" placeholder="John Doe" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Your Email</label>
+                            <input type="email" id="email" name="email" placeholder="john@example.com" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="subject">Subject</label>
+                            <input type="text" id="subject" name="subject" placeholder="How can we help you?" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="message">Message</label>
+                            <textarea id="message" name="message" placeholder="Tell us more about your inquiry..." required></textarea>
+                        </div>
+                        <button type="submit" class="btn-primary">Send Message</button>
+                    </form>
+                </section>
+
+                <aside class="contact-info-section">
+                    <h2>Contact Details</h2>
+                    
+                    <div class="info-item">
+                        <h3>🏢 Headquarters</h3>
+                        <p>NutriStop Wellness</p>
+                        <p>101 Amla Wellness Lane</p>
+                        <p>Green City, Karnataka 560001</p>
+                        <p>India</p>
+                    </div>
+
+                    <div class="info-item">
+                        <h3>🕐 Business Hours</h3>
+                        <p>Monday - Friday: 9:00 AM - 6:00 PM</p>
+                        <p>Saturday: 10:00 AM - 4:00 PM</p>
+                        <p>Sunday: Closed</p>
+                    </div>
+
+                    <div class="info-item">
+                        <h3>🌐 Social Media</h3>
+                        <p>Follow us for updates & tips</p>
+                        <p>
+                            <a href="#" class="method-link">Facebook</a> | 
+                            <a href="#" class="method-link">Instagram</a> | 
+                            <a href="#" class="method-link">Twitter</a>
+                        </p>
+                    </div>
+                </aside>
+            </div>
+
+            <!-- Map Section -->
+            <section class="map-section">
+                <h2>Visit Our Store</h2>
+                <div class="map-container">
+                    <div>📍 101 Amla Wellness Lane, Green City, Karnataka</div>
+                </div>
+            </section>
+
+            <!-- FAQ Section -->
+            <section class="faq-section">
+                <h2>Frequently Asked Questions</h2>
+                
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFAQ(this)">
+                        What are your shipping policies?
+                    </div>
+                    <div class="faq-answer">
+                        <p>We offer free shipping on orders above ₹500. Standard delivery takes 3-5 business days within India. For international orders, delivery time varies by location (7-15 business days).</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFAQ(this)">
+                        Do you offer bulk discounts?
+                    </div>
+                    <div class="faq-answer">
+                        <p>Yes! We offer special pricing for bulk orders. Please contact our sales team at sales@nutristop.com or call us to discuss your requirements and get a custom quote.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFAQ(this)">
+                        What is your return policy?
+                    </div>
+                    <div class="faq-answer">
+                        <p>We accept returns within 14 days of delivery for unopened products. The product must be in its original packaging. Refunds are processed within 5-7 business days after we receive the returned item.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFAQ(this)">
+                        Are your products certified organic?
+                    </div>
+                    <div class="faq-answer">
+                        <p>Yes, all our Amla products are certified organic by FSSAI and follow strict quality standards. We work with certified organic farms and maintain complete traceability from farm to table.</p>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <footer class="main-footer">
+        <div class="footer-bottom">
+            <p>&copy; 2025 NutriStop. All rights reserved.| Design and developed by <a href="https://indzone.in/"><b>Indzone.</b></a></p>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu toggle
+        const menuToggle = document.querySelector('.menu-toggle');
+        const mainNav = document.querySelector('.main-nav');
+
+        if (menuToggle) {
+            menuToggle.addEventListener('click', () => {
+                mainNav.style.display = mainNav.style.display === 'block' ? 'none' : 'block';
+            });
+        }
+
+        // Form submission
+        function handleSubmit(event) {
+            event.preventDefault();
+            const btn = event.target.querySelector('.btn-primary');
+            const originalText = btn.textContent;
+            
+            btn.textContent = 'Sending...';
+            btn.disabled = true;
+            
+            setTimeout(() => {
+                btn.textContent = 'Message Sent! ✓';
+                btn.style.backgroundColor = '#2a692e';
+                
+                setTimeout(() => {
+                    btn.textContent = originalText;
+                    btn.disabled = false;
+                    btn.style.backgroundColor = '';
+                    event.target.reset();
+                }, 2000);
+            }, 1000);
+            
+            return false;
+        }
+
+        // FAQ Toggle
+        function toggleFAQ(element) {
+            const answer = element.nextElementSibling;
+            const allQuestions = document.querySelectorAll('.faq-question');
+            const allAnswers = document.querySelectorAll('.faq-answer');
+            
+            // Close all other FAQs
+            allQuestions.forEach(q => {
+                if (q !== element) {
+                    q.classList.remove('active');
+                }
+            });
+            allAnswers.forEach(a => {
+                if (a !== answer) {
+                    a.classList.remove('active');
+                }
+            });
+            
+            // Toggle current FAQ
+            element.classList.toggle('active');
+            answer.classList.toggle('active');
+        }
+
+        // Scroll animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '0';
+                    entry.target.style.transform = 'translateY(30px)';
+                    setTimeout(() => {
+                        entry.target.style.transition = 'all 0.6s ease-out';
+                        entry.target.style.opacity = '1';
+                        entry.target.style.transform = 'translateY(0)';
+                    }, 100);
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.method-card, .faq-section').forEach(el => observer.observe(el));
+    </script>
+    <script src="script.js"></script>
+</body>
+</html>

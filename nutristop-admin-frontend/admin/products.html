@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Products - NutriStop Admin</title>
+    <link rel="stylesheet" href="/admin/admin-styles.css">
+    <script src="/admin/config.js"></script>
+    <script src="/admin/admin-common.js"></script>
+</head>
+<body>
+    <div class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+    <div class="logo-container" style="display: flex; align-items: center; gap: 12px; padding: 5px 10px;">
+        <img id="adminLogo" alt="NutriStop Logo" 
+             style="width: 40px; height: 40px; border-radius: 50%; object-fit: cover; border: 2px solid rgba(255, 255, 255, 0.2); display: none;">
+        <h1 style="font-size: 1.25rem; color: white; margin: 0; white-space: nowrap;">NutriStop</h1>
+    </div>
+</div>
+        <nav class="sidebar-nav">
+            <a href="dashboard.html" class="nav-item">
+                <span>🏠</span>
+                <span>Dashboard</span>
+            </a>
+            <a href="products.html" class="nav-item active">
+                <span>📦</span>
+                <span>Products</span>
+            </a>
+            <a href="orders.html" class="nav-item">
+                <span>🛒</span>
+                <span>Orders</span>
+            </a>
+            </a>
+  <a href="/admin/coupons.html" class="nav-item">
+    <span>🎟️</span>
+    <span>Coupons</span>
+  </a>
+  <a href="/admin/offers.html" class="nav-item">
+    <span>🔥</span>
+    <span>Offers</span>
+  </a>  
+            <a href="customers.html" class="nav-item">
+                <span>👥</span>
+                <span>Customers</span>
+            </a>
+            <a href="settings.html" class="nav-item">
+                <span>⚙️</span>
+                <span>Settings</span>
+            </a>
+            <button class="nav-item logout-btn" id="logoutBtn">
+                <span>🚪</span>
+                <span>Logout</span>
+            </button>
+        </nav>
+    </div>
+
+    <div class="main-content" id="mainContent">
+        <div class="top-bar">
+            <button class="menu-btn" id="menuBtn">☰</button>
+            <div class="user-info">
+                <span style="font-size: 0.875rem; color: #6b7280">Admin User</span>
+                <div class="user-avatar">A</div>
+            </div>
+        </div>
+
+        <div class="page-content">
+            <div class="products-header">
+                <h2 class="page-title" style="margin: 0;">Products Management</h2>
+                <button class="add-product-btn" id="addProductBtn">
+                    <span>➕</span>
+                    <span>Add Product</span>
+                </button>
+            </div>
+
+            <div class="filters">
+                <input type="text" class="search-input" placeholder="Search products..." id="searchInput">
+                <select class="filter-select" id="categoryFilter">
+    <option value="all">All Categories</option>
+    <option value="Amla Candy">Amla Candy</option>
+    <option value="Amla Juice">Amla Juice</option>
+    <option value="Amla Murabba">Amla Murabba</option>
+    <option value="Amla Honey">Amla Honey</option>
+    <option value="Amla Supari">Amla Supari</option>
+    <option value="Rose Gulkand">Rose Gulkand</option>
+    <option value="Kesar Elaichi Gulkand">Kesar Elaichi Gulkand</option>
+    <option value="Paan Gulkand">Paan Gulkand</option>
+    <option value="Honey Gulkand">Honey Gulkand</option>
+</select>
+            </div>
+
+            <div class="products-grid" id="productsGrid"></div>
+        </div>
+    </div>
+
+    
+
+    <div class="modal" id="productModal">
+    <div class="modal-content" style="max-width: 600px;">
+        <h3 class="modal-title" id="modalTitle">Add New Product</h3>
+        
+        <form id="productForm" enctype="multipart/form-data">
+            <input type="hidden" id="productId">
+            <input type="hidden" id="productImage">
+
+            <div class="form-row" style="margin-bottom: 20px; background: #f0fdf4; padding: 15px; border-radius: 8px; border: 1px solid #dcfce7; display: flex; gap: 20px;">
+                <div class="form-group" style="display: flex; align-items: center; gap: 8px; margin: 0;">
+                    <input type="checkbox" id="isBestseller" style="width: 18px; height: 18px; cursor: pointer;">
+                    <label for="isBestseller" style="margin: 0; cursor: pointer; font-weight: 600; color: #166534;">🔥 Best Seller</label>
+                </div>
+                <div class="form-group" style="display: flex; align-items: center; gap: 8px; margin: 0;">
+                    <input type="checkbox" id="isNewArrival" style="width: 18px; height: 18px; cursor: pointer;">
+                    <label for="isNewArrival" style="margin: 0; cursor: pointer; font-weight: 600; color: #166534;">✨ New Arrival</label>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label">Product Name</label>
+                <input type="text" class="form-input" id="productName" required>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+    <label class="form-label">Category</label>
+    <select class="form-select" id="productCategory" required>
+        <optgroup label="Amla Products">
+            <option value="Amla Candy">Amla Candy</option>
+            <option value="Amla Juice">Amla Juice</option>
+            <option value="Amla Murabba">Amla Murabba</option>
+            <option value="Amla Honey">Amla Honey</option>
+            <option value="Amla Supari">Amla Supari</option>
+        </optgroup>
+        <optgroup label="Gulkand Variants">
+            <option value="Rose Gulkand">Rose Gulkand</option>
+            <option value="Kesar Elaichi Gulkand">Kesar Elaichi Gulkand</option>
+            <option value="Paan Gulkand">Paan Gulkand</option>
+            <option value="Honey Gulkand">Honey Gulkand</option>
+        </optgroup>
+    </select>
+</div>
+            </div>
+
+            <div class="form-group">
+    <label class="form-label" style="font-weight: bold; color: #166534;">Product Gallery (5 Images)</label>
+    <div class="image-url-inputs" style="display: grid; gap: 10px; background: #f9f9f9; padding: 15px; border-radius: 8px; border: 1px dashed #ccc;">
+        <div class="file-input-group">
+            <input type="file" class="form-input" id="productImage1" accept="image/*">
+            <small id="currentMainImage" style="color: #666; display: block; margin-top: 4px;"></small>
+        </div>
+        <input type="file" class="form-input" id="productImage2" accept="image/*">
+        <input type="file" class="form-input" id="productImage3" accept="image/*">
+        <input type="file" class="form-input" id="productImage4" accept="image/*">
+        <input type="file" class="form-input" id="productImage5" accept="image/*">
+    </div>
+</div>
+
+            <div class="form-row">
+    <div class="form-group">
+        <label class="form-label">Selling Price (₹)</label>
+        <input type="number" class="form-input" id="productPrice" placeholder="Offer Price" required>
+    </div>
+    <div class="form-group">
+        <label class="form-label">Original Price (₹)</label>
+        <input type="number" class="form-input" id="productDiscountPrice" placeholder="Strikethrough Price">
+        <small style="color: #666;">Leave blank if no offer.</small>
+    </div>
+    <div class="form-group">
+        <label class="form-label">Stock</label>
+        <input type="number" class="form-input" id="productStock" required>
+    </div>
+</div>
+
+            <div class="form-group">
+                <label class="form-label">Short Description</label>
+                <textarea class="form-input" id="productDesc" rows="2"></textarea>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label class="form-label">Ingredients</label>
+                    <textarea class="form-input" id="productIngredients" rows="2"></textarea>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Benefits</label>
+                    <textarea class="form-input" id="productBenefits" rows="2"></textarea>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label">How to Use & Storage</label>
+                <input type="text" class="form-input" id="productHowToUse">
+            </div>
+
+            <div class="modal-actions">
+                <button type="button" class="btn-cancel" id="cancelBtn">Cancel</button>
+                <button type="submit" class="btn-save">Save Product</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+    <script type="module" src="/admin/admin-products.js"></script>
+
+    <script type="module">
+        import { checkAuth } from './admin-auth.js';
+        import { loadProducts, renderProducts } from './admin-products.js';
+
+        // Check if user is logged in
+        if (typeof checkAuth === 'function') {
+            checkAuth();
+        }
+
+        window.addEventListener('DOMContentLoaded', async () => {
+            const products = await loadProducts(); 
+            renderProducts(products);
+        });
+    </script>
+</body>
+</html>

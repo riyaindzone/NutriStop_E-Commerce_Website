@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Shopping Cart - NutriStop</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <script src="config.js"></script>
+    <style>
+        :root {
+            --color-light-green: #C8E6C9;
+            --color-pastel-green: #A5D6A7;
+            --color-dark-green: #388E3C;
+            --color-white: #FFFFFF;
+            --color-text-dark: #333333;
+            --color-shadow: rgba(0, 0, 0, 0.1);
+            --border-radius-base: 8px;
+            --transition-speed: 0.3s;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            line-height: 1.6;
+            color: var(--color-text-dark);
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+        }
+
+        .main-header {
+            background-color: var(--color-white);
+            box-shadow: 0 2px 8px var(--color-shadow);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 20px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .logo a {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--color-dark-green);
+            text-transform: uppercase;
+            text-decoration: none;
+        }
+
+        .logo-img { width: 40px; height: 40px; border-radius: 50%; }
+
+        .main-nav ul { list-style: none; display: flex; gap: 30px; }
+        .main-nav a { font-weight: 500; text-decoration: none; color: var(--color-text-dark); position: relative; padding-bottom: 5px; }
+        .main-nav a:hover, .main-nav a.active { color: var(--color-dark-green); }
+
+        .cart-icon { position: relative; font-size: 1.5rem; text-decoration: none; cursor: pointer; }
+        .cart-count {
+            position: absolute; top: -8px; right: -10px;
+            background: var(--color-dark-green); color: white;
+            border-radius: 50%; padding: 2px 6px; font-size: 0.7rem;
+        }
+
+        .container { max-width: 1200px; margin: 0 auto; padding: 40px 20px; }
+        .page-header { text-align: center; margin-bottom: 40px; }
+        .page-header h1 { color: var(--color-dark-green); font-size: 2.5rem; }
+
+        .cart-layout { display: grid; grid-template-columns: 2fr 1fr; gap: 30px; }
+        .cart-items-section { background: white; padding: 25px; border-radius: 15px; box-shadow: 0 5px 15px var(--color-shadow); }
+
+        .cart-item {
+            display: grid; grid-template-columns: 100px 1fr auto auto;
+            gap: 20px; padding: 20px 0; border-bottom: 1px solid #eee; align-items: center;
+        }
+
+        .item-image img { width: 80px; height: 80px; object-fit: cover; border-radius: 8px; }
+        .item-details h3 { color: var(--color-dark-green); margin-bottom: 5px; }
+        .item-price { font-weight: bold; color: #444; }
+
+        .item-quantity { display: flex; align-items: center; gap: 10px; background: #f0fdf4; padding: 5px 10px; border-radius: 20px; }
+        .qty-btn { border: none; background: white; width: 25px; height: 25px; border-radius: 50%; cursor: pointer; font-weight: bold; }
+        .qty-input { width: 30px; text-align: center; border: none; background: transparent; font-weight: bold; }
+
+        .cart-summary {
+            background: white; padding: 25px; border-radius: 15px;
+            box-shadow: 0 5px 15px var(--color-shadow); height: fit-content;
+        }
+
+        .summary-line { display: flex; justify-content: space-between; margin-bottom: 15px; }
+        .total-line { border-top: 2px solid #eee; padding-top: 15px; font-weight: bold; font-size: 1.2rem; color: var(--color-dark-green); }
+
+        .checkout-btn {
+            width: 100%; background: var(--color-dark-green); color: white;
+            border: none; padding: 15px; border-radius: 8px; font-size: 1rem;
+            font-weight: bold; cursor: pointer; margin-top: 20px; transition: 0.3s;
+        }
+        .checkout-btn:hover { background: #2d6a30; transform: translateY(-2px); }
+        .remove-btn { background: none; border: none; cursor: pointer; font-size: 1.2rem; }
+
+        @media (max-width: 850px) { .cart-layout { grid-template-columns: 1fr; } }
+    </style>
+</head>
+<body>
+    <header class="main-header">
+    <div class="header-content">
+        <div class="logo">
+    <a href="index.html">
+        <img src="assets/logo.jpeg" alt="NutriStop Logo" class="logo-img"> 
+        NutriStop
+    </a>
+</div>
+        <nav class="main-nav" id="main-nav">
+            <ul>
+                <li><a href="index.html" class="active">Home</a></li>
+                <li><a href="shop.html">Shop</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="blog.html">Blog</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </nav>
+
+        <div class="nav-icons">
+            <a href="login.html" class="user-icon" id="login-link">👤 Login</a>
+            <a href="register.html" class="user-icon" id="register-link">👤 Register</a>
+
+            <div class="user-menu-wrapper" id="user-account-wrapper" style="display: none;">
+                <a href="#" class="user-icon" id="user-account">
+                    👤 <span id="username-display">Account</span>
+                </a>
+                <div class="user-dropdown">
+                    <a href="profile.html">My Profile</a>
+                    <a href="wishlist.html">❤️ My Wishlist</a>
+                    <a href="my-orders.html">My Orders</a>
+                    <hr>
+                    <a href="#" id="logout-link">Logout</a>
+                </div>
+            </div>
+
+            <a href="cart.html" class="cart-icon">
+                <i class="fas fa-shopping-cart"></i>
+                <span class="cart-count" id="cart-counter">0</span>
+            </a>
+            
+            <button class="menu-toggle" id="menu-toggle">☰</button>
+        </div>
+    </div>
+</header>
+
+    <div class="container">
+        <div class="page-header">
+            <h1>Your Shopping Cart</h1>
+        </div>
+
+        <div class="cart-layout">
+            <section class="cart-items-section">
+                <div id="cart-items-container">
+                    </div>
+                <div id="empty-cart-message" style="display:none; text-align:center; padding: 40px;">
+                    <h3>Your cart is empty!</h3>
+                    <a href="shop.html" style="color: var(--color-dark-green);">Go Shopping</a>
+                </div>
+            </section>
+
+            <aside class="cart-summary" id="summary-section">
+                <h3>Order Summary</h3>
+                <br>
+                <div class="summary-line"><span>Subtotal</span> <span id="subtotal">₹0</span></div>
+                <div class="summary-line"><span>Tax (5%)</span> <span id="tax">₹0</span></div>
+                <div class="summary-line"><span>Shipping</span> <span id="shipping">₹0</span></div>
+                <div class="summary-line total-line"><span>Total</span> <span id="total">₹0</span></div>
+                <button class="checkout-btn" id="checkoutBtn">PLACE ORDER</button>
+            </aside>
+        </div>
+    </div>
+
+    <script>
+
+        const BACKEND_UPLOADS = "http://127.0.0.1:5000/uploads/";
+const PLACEHOLDER = 'https://placehold.co/400x400?text=NutriStop';
+
+    const CartManager = {
+        // Retrieve cart from localStorage
+        getCart() {
+            return JSON.parse(localStorage.getItem('nutristop_cart')) || [];
+        },
+
+        // Save cart and refresh the UI
+        saveCart(cart) {
+            localStorage.setItem('nutristop_cart', JSON.stringify(cart));
+            this.render();
+        },
+
+        // Increase or decrease item quantity
+        updateQuantity(id, change) {
+            let cart = this.getCart();
+            const item = cart.find(p => p.id === id);
+            if (item) {
+                item.quantity += change;
+                if (item.quantity <= 0) {
+                    cart = cart.filter(p => p.id !== id);
+                }
+                this.saveCart(cart);
+            }
+        },
+
+        // Remove an item entirely
+        removeItem(id) {
+            let cart = this.getCart();
+            cart = cart.filter(p => p.id !== id);
+            this.saveCart(cart);
+        },
+
+        // Calculate Subtotal, Tax, and Shipping
+        calculate() {
+            const cart = this.getCart();
+            const subtotal = cart.reduce((acc, item) => acc + (item.price * item.quantity), 0);
+            const tax = subtotal * 0.05;
+            // Free shipping over ₹500
+            const shipping = (subtotal > 500 || subtotal === 0) ? 0 : 50;
+            return {
+                subtotal,
+                tax,
+                shipping,
+                total: subtotal + tax + shipping
+            };
+        },
+
+        // Render the HTML for the cart items and summary
+        render() {
+    const cart = this.getCart();
+    const container = document.getElementById('cart-items-container');
+    const emptyMsg = document.getElementById('empty-cart-message');
+    const summary = document.getElementById('summary-section');
+    
+    // Update badge (Calculate total quantity instead of just array length)
+    const totalQty = cart.reduce((sum, item) => sum + item.quantity, 0);
+    const cartCountBadge = document.querySelector('.cart-count');
+    if(cartCountBadge) cartCountBadge.textContent = totalQty;
+
+    if (cart.length === 0) {
+        container.innerHTML = "";
+        emptyMsg.style.display = "block";
+        summary.style.display = "none";
+        return;
+    }
+
+    emptyMsg.style.display = "none";
+    summary.style.display = "block";
+
+    container.innerHTML = cart.map(item => {
+        // --- FIX: Image Pathing ---
+        const imgSrc = (item.image && !item.image.startsWith('http')) 
+            ? `${BACKEND_UPLOADS}${item.image}` 
+            : (item.image || PLACEHOLDER);
+
+        return `
+            <div class="cart-item">
+                <div class="item-image">
+                    <img src="${imgSrc}" alt="${item.name}" 
+                         onerror="this.onerror=null;this.src='${PLACEHOLDER}';">
+                </div>
+                <div class="item-details">
+                    <h3>${item.name}</h3>
+                    <p class="item-price">₹${item.price}</p>
+                </div>
+                <div class="item-quantity">
+                    <button class="qty-btn" onclick="CartManager.updateQuantity(${item.id}, -1)">-</button>
+                    <span class="qty-input">${item.quantity}</span>
+                    <button class="qty-btn" onclick="CartManager.updateQuantity(${item.id}, 1)">+</button>
+                </div>
+                <button class="remove-btn" onclick="CartManager.removeItem(${item.id})">
+                    <i class="fas fa-trash-alt" style="color: #dc2626;"></i>
+                </button>
+            </div>
+        `;
+    }).join('');
+
+    const totals = this.calculate();
+    document.getElementById('subtotal').textContent = `₹${totals.subtotal.toFixed(2)}`;
+    document.getElementById('tax').textContent = `₹${totals.tax.toFixed(2)}`;
+    document.getElementById('shipping').textContent = totals.shipping === 0 ? 'FREE' : `₹${totals.shipping}`;
+    document.getElementById('total').textContent = `₹${totals.total.toFixed(2)}`;
+}
+    };
+
+    /**
+     * REDIRECT LOGIC:
+     * This function replaces the old direct-to-database call.
+     * It simply moves the user to the next step in the funnel.
+     */
+    function handleCheckout() {
+        const cart = CartManager.getCart();
+        
+        if (cart.length === 0) {
+            alert("Your cart is empty! Add some healthy treats before checking out.");
+            return;
+        }
+
+        // Optional: Ensure user is logged in
+        const token = localStorage.getItem('nutristop_token'); 
+        if (!token) {
+            alert("Please login to proceed with your order.");
+            window.location.href = "login.html";
+            return;
+        }
+
+        // Move to the checkout page where Shipping and Payment are handled
+        window.location.href = "checkout.html";
+    }
+
+    // Initialize the page
+    document.getElementById('checkoutBtn').addEventListener('click', handleCheckout);
+    document.addEventListener('DOMContentLoaded', () => CartManager.render());
+
+
+    function updateAuthUI() {
+    const userJson = localStorage.getItem("nutristop_user");
+    const token = localStorage.getItem("nutristop_token");
+    
+    const loginLink = document.getElementById("login-link");
+    const registerLink = document.getElementById("register-link");
+    const userWrapper = document.getElementById("user-account-wrapper");
+    const usernameDisplay = document.getElementById("username-display");
+
+    if (token && userJson) {
+        const userData = JSON.parse(userJson);
+        const firstName = userData.name ? userData.name.split(' ')[0] : 'Account';
+
+        if (loginLink) loginLink.style.display = 'none';
+        if (registerLink) registerLink.style.display = 'none';
+        if (userWrapper) {
+            userWrapper.style.display = "inline-block";
+            if (usernameDisplay) usernameDisplay.textContent = firstName;
+        }
+    }
+}
+
+// Logout Listener
+document.addEventListener('click', (e) => {
+    if (e.target.id === 'logout-link' || e.target.closest('#logout-link')) {
+        localStorage.removeItem('nutristop_token');
+        localStorage.removeItem('nutristop_user');
+        window.location.href = "index.html";
+    }
+});
+
+// Update DOMContentLoaded to include Auth check
+document.addEventListener('DOMContentLoaded', () => {
+    CartManager.render();
+    updateAuthUI();
+});
+</script>
+</body>
+</html>

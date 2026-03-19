@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dashboard - NutriStop Admin</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="admin-styles.css" />
+    <script src="/config.js"></script>
+    <script src="admin-common.js"></script>
+    <style>
+      /* Hide the hamburger button on desktop browsers */
+.menu-btn {
+    display: none;
+    cursor: pointer;
+    font-size: 1.5rem;
+    background: none;
+    border: none;
+    padding: 10px;
+}
+
+/* Show the button ONLY on mobile or small windows */
+@media (max-width: 768px) {
+    .menu-btn {
+        display: block;
+    }
+
+    /* Ensure the sidebar behaves correctly on mobile */
+    .sidebar {
+        left: -250px;
+        z-index: 1001;
+    }
+
+    .sidebar.active {
+        left: 0;
+    }
+
+    .main-content {
+        margin-left: 0;
+    }
+}
+
+.sidebar-header {
+    padding: 20px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.logo-container {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.sidebar-logo {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid rgba(255, 255, 255, 0.2);
+    display: none; /* Hidden until JS loads the source */
+}
+
+.sidebar-header h1 {
+    font-size: 1.25rem;
+    color: white;
+    margin: 0;
+}
+    </style>
+  </head>
+  <body>
+    <div class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+  <div class="logo-container">
+    <img id="adminLogo" alt="NutriStop Logo" class="sidebar-logo">
+    <h1>NutriStop</h1>
+  </div>
+</div>
+      <nav class="sidebar-nav">
+        <a href="/admin/dashboard.html" class="nav-item active">
+          <span>🏠</span>
+          <span>Dashboard</span>
+        </a>
+        <a href="/admin/products.html" class="nav-item">
+          <span>📦</span>
+          <span>Products</span>
+        </a>
+        <a href="/admin/orders.html" class="nav-item">
+          <span>🛒</span>
+          <span>Orders</span>
+        </a>
+        <a href="/admin/coupons.html" class="nav-item">
+  <span>🎟️</span>
+  <span>Coupons</span>
+</a>
+<a href="/admin/offers.html" class="nav-item">
+    <span>🔥</span>
+    <span>Offers</span>
+  </a>
+        <a href="/admin/customers.html" class="nav-item">
+          <span><span>👥</span></span>
+          <span>Customers</span>
+        </a>
+        <a href="/admin/admin.html" class="nav-item">
+          <span>🖨️</span>
+    <span>Print </span>
+  </a>
+        <a href="/admin/settings.html" class="nav-item">
+          <span>⚙️</span>
+          <span>Settings</span>
+        </a>
+        <button class="nav-item logout-btn" id="logoutBtn">
+          <span>🚪</span>
+          <span>Logout</span>
+        </button>
+      </nav>
+    </div>
+
+    <div class="main-content" id="mainContent">
+      <div class="top-bar">
+        <button class="menu-btn" id="menuBtn">☰</button>
+        <div class="user-info">
+          <span style="font-size: 0.875rem; color: #6b7280">Admin User</span>
+          <div class="user-avatar">A</div>
+        </div>
+      </div>
+
+      <div class="page-content">
+        <h2 class="page-title">Dashboard Overview</h2>
+
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-info">
+              <h3>Total Revenue</h3>
+              <p id="totalRevenue">₹0</p>
+            </div>
+            <div class="stat-icon icon-green">💰</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-info">
+              <h3>Total Orders</h3>
+              <p id="totalOrders">0</p>
+            </div>
+            <div class="stat-icon icon-blue">🛒</div>
+          </div>
+          <div class="stat-card">
+  <div class="stat-info">
+    <h3>Active Coupons</h3>
+    <p id="totalCoupons">0</p>
+  </div>
+  <div class="stat-icon icon-yellow" style="background: #fef3c7; color: #d97706;">🎟️</div>
+</div>
+          <div class="stat-card">
+            <div class="stat-info">
+              <h3>Products</h3>
+              <p id="totalProducts">0</p>
+            </div>
+            <div class="stat-icon icon-purple">📦</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-info">
+              <h3>Customers</h3>
+              <p id="totalCustomers">0</p>
+            </div>
+            <div class="stat-icon icon-orange">👥</div>
+          </div>
+        </div>
+
+        <div class="charts-grid">
+          <div class="chart-container">
+            <h3 class="chart-title">Sales Trend</h3>
+            <canvas id="salesChart"></canvas>
+          </div>
+          <div class="chart-container">
+            <h3 class="chart-title">Category Distribution</h3>
+            <canvas id="categoryChart"></canvas>
+          </div>
+        </div>
+
+        <div class="table-container">
+          <div style="padding: 1rem">
+            <h3 class="chart-title">Recent Orders</h3>
+          </div>
+          <table>
+            <thead>
+              <tr>
+                <th>Order ID</th>
+                <th>Customer</th>
+                <th>Total</th>
+                <th>Status</th>
+                <th>Date</th>
+              </tr>
+            </thead>
+            <tbody id="recentOrdersTable"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <script src="/admin/admin-data.js"></script>
+   <script src="/admin/admin-common.js"></script> 
+<script>
+  // Use the full URL to ensure it connects to your Flask backend
+const API_BASE_URL = "http://127.0.0.1:5000/api";
+
+async function initDashboard() {
+    const token = localStorage.getItem("token");
+    const userData = JSON.parse(localStorage.getItem("user"));
+
+    if (!token) {
+        window.location.href = '/admin'; // Redirect to login if no token
+        return;
+    }
+
+    // 1. Update Top Bar Admin Info Dynamically
+    if (userData && userData.name) {
+        const adminNameElement = document.querySelector('.user-info span');
+        const adminAvatarElement = document.querySelector('.user-avatar');
+        if (adminNameElement) adminNameElement.textContent = userData.name;
+        if (adminAvatarElement) adminAvatarElement.textContent = userData.name.charAt(0).toUpperCase();
+    }
+
+    const sidebarLogo = document.getElementById("adminLogo");
+    if (sidebarLogo && typeof CONFIG !== 'undefined' && CONFIG.LOGO_URL) {
+        sidebarLogo.src = CONFIG.LOGO_URL;
+        sidebarLogo.style.display = 'block';
+    }
+
+    // 2. Fetch Dashboard Stats (Revenue, Orders, Customers, and Charts)
+    try {
+        const res = await fetch(`${API_BASE_URL}/admin/stats`, {
+            method: 'GET',
+            headers: { 
+                "Authorization": `Bearer ${token}`, 
+                "Content-Type": "application/json"
+            },
+        });
+
+        if (res.status === 401 || res.status === 403) {
+            window.location.href = '/admin';
+            return;
+        }
+
+        if (res.ok) {
+            const stats = await res.json();
+            
+            // Update Stat Cards
+            document.getElementById("totalRevenue").textContent = `₹${parseFloat(stats.totalSales || 0).toLocaleString('en-IN')}`;
+            document.getElementById("totalOrders").textContent = stats.totalOrders || 0;
+            document.getElementById("totalCustomers").textContent = stats.totalCustomers || 0;
+            
+            // Render Charts
+            renderCharts(stats.graphData || [], stats.categoryData || []);
+        }
+    } catch (err) {
+        console.error("Stats Fetch Error:", err);
+    }
+
+    // 3. Fetch Product Count separately
+    try {
+        const prodRes = await fetch(`${API_BASE_URL}/products/`);
+        const prodData = await prodRes.json();
+        const count = (prodData.products) ? prodData.products.length : 0;
+        document.getElementById("totalProducts").textContent = count;
+    } catch (err) {
+        console.error("Product Fetch Error:", err);
+    }
+
+    try {
+    const couponRes = await fetch(`${API_BASE_URL}/coupons/`, {
+        headers: { "Authorization": `Bearer ${token}` }
+    });
+    const couponData = await couponRes.json();
+    // Count only active (non-expired) coupons
+    const activeCount = couponData.filter(c => new Date(c.expiry_date) >= new Date()).length;
+    document.getElementById("totalCoupons").textContent = activeCount;
+} catch (err) {
+    console.error("Coupon Fetch Error:", err);
+}
+
+    // 4. Load Recent Orders
+    renderRecentOrders(token);
+}
+
+async function renderRecentOrders(token) {
+    try {
+        const res = await fetch(`${API_BASE_URL}/orders/`, {
+            headers: { "Authorization": `Bearer ${token}` },
+        });
+        const data = await res.json();
+        const tableBody = document.getElementById("recentOrdersTable");
+
+        if (data.orders && data.orders.length > 0) {
+            const recent = data.orders.slice(0, 5); // Show top 5 recent orders
+            tableBody.innerHTML = recent.map(order => `
+                <tr>
+                    <td>#ORD-${order.id}</td>
+                    <td>${order.customer_name || 'Guest'}</td>
+                    <td>₹${parseFloat(order.total_amount).toFixed(2)}</td>
+                    <td><span class="status-badge ${order.status.toLowerCase()}">${order.status}</span></td>
+                    <td>${new Date(order.created_at).toLocaleDateString('en-IN')}</td>
+                </tr>
+            `).join("");
+        } else {
+            tableBody.innerHTML = '<tr><td colspan="5" style="text-align:center">No recent orders found</td></tr>';
+        }
+    } catch (err) {
+        console.error("Orders Table Error:", err);
+    }
+}
+
+function renderCharts(graphData, categoryData) {
+    // --- Sales Trend Chart (Line) ---
+    const salesCanvas = document.getElementById("salesChart");
+    if (salesCanvas) {
+        const salesCtx = salesCanvas.getContext("2d");
+        new Chart(salesCtx, {
+            type: "line",
+            data: {
+                labels: graphData.map((d) => d.date),
+                datasets: [{
+                    label: "Revenue",
+                    data: graphData.map((d) => d.amount),
+                    borderColor: "#16a34a",
+                    backgroundColor: "rgba(22, 163, 74, 0.1)",
+                    tension: 0.4,
+                    fill: true,
+                    pointBackgroundColor: "#16a34a"
+                }],
+            },
+            options: { 
+                responsive: true,
+                plugins: { legend: { display: false } }
+            },
+        });
+    }
+
+    // --- Category Distribution Chart (Doughnut) ---
+    const categoryCanvas = document.getElementById("categoryChart");
+    if (categoryCanvas) {
+        const categoryCtx = categoryCanvas.getContext("2d");
+        new Chart(categoryCtx, {
+            type: "doughnut",
+            data: {
+                labels: categoryData.map(c => c.category || "General"),
+                datasets: [{
+                    data: categoryData.map(c => c.count),
+                    backgroundColor: [
+                        "#16a34a", // Green
+                        "#2563eb", // Blue
+                        "#9333ea", // Purple
+                        "#f59e0b", // Amber
+                        "#ef4444", // Red
+                        "#06b6d4"  // Cyan
+                    ],
+                    hoverOffset: 4
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: {
+                    legend: { position: 'bottom' }
+                }
+            }
+        });
+    }
+}
+
+// Single trigger for initialization
+document.addEventListener("DOMContentLoaded", initDashboard);
+
+// Sidebar Toggle Logic
+document.addEventListener("DOMContentLoaded", () => {
+    const menuBtn = document.getElementById('menuBtn');
+    const sidebar = document.getElementById('sidebar');
+
+    if (menuBtn && sidebar) {
+        menuBtn.addEventListener('click', () => {
+            // This toggles the 'active' class which moves the sidebar 
+            // from left: -250px to left: 0 on mobile.
+            sidebar.classList.toggle('active');
+        });
+    }
+    
+    // Optional: Close sidebar when clicking outside on mobile
+    document.addEventListener('click', (e) => {
+        if (window.innerWidth <= 768) {
+            if (!sidebar.contains(e.target) && !menuBtn.contains(e.target)) {
+                sidebar.classList.remove('active');
+            }
+        }
+    });
+});
+</script>
+  </body>
+</html>

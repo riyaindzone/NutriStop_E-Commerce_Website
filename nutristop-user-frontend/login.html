@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - NutriStop</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="config.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: linear-gradient(135deg, #166534 0%, #22c55e 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+        }
+        .login-container {
+            background: white;
+            border-radius: 1rem;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            max-width: 450px;
+            width: 100%;
+            padding: 3rem;
+        }
+        .logo {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+        .logo h1 {
+            color: #166534;
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+        .logo p {
+            color: #6b7280;
+            font-size: 0.875rem;
+        }
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        .form-label {
+            display: block;
+            color: #374151;
+            font-weight: 500;
+            margin-bottom: 0.5rem;
+            font-size: 0.875rem;
+        }
+        .form-input {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            border: 2px solid #e5e7eb;
+            border-radius: 0.5rem;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+        .form-input:focus {
+            outline: none;
+            border-color: #16a34a;
+        }
+        .password-container {
+            position: relative;
+        }
+        .toggle-password {
+            position: absolute;
+            right: 1rem;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            cursor: pointer;
+            color: #6b7280;
+            font-size: 1.25rem;
+        }
+        .remember-forgot {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+        .remember-me {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.875rem;
+            color: #374151;
+        }
+        .remember-me input[type="checkbox"] {
+            width: 1rem;
+            height: 1rem;
+            cursor: pointer;
+        }
+        .forgot-link {
+            color: #16a34a;
+            text-decoration: none;
+            font-size: 0.875rem;
+            font-weight: 500;
+        }
+        .forgot-link:hover {
+            text-decoration: underline;
+        }
+        .login-btn {
+            width: 100%;
+            background: #16a34a;
+            color: white;
+            padding: 0.875rem;
+            border: none;
+            border-radius: 0.5rem;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        .login-btn:hover {
+            background: #15803d;
+        }
+
+        #countryCode {
+    flex-shrink: 0;
+    cursor: pointer;
+    background-color: #f9fafb;
+}
+        .divider {
+            text-align: center;
+            margin: 1.5rem 0;
+            position: relative;
+        }
+        .divider::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 50%;
+            width: 100%;
+            height: 1px;
+            background: #e5e7eb;
+        }
+        .divider span {
+            background: white;
+            padding: 0 1rem;
+            position: relative;
+            color: #6b7280;
+            font-size: 0.875rem;
+        }
+        .register-link {
+            text-align: center;
+            color: #6b7280;
+            font-size: 0.875rem;
+        }
+        .register-link a {
+            color: #16a34a;
+            text-decoration: none;
+            font-weight: 600;
+        }
+        .register-link a:hover {
+            text-decoration: underline;
+        }
+        .back-home {
+            text-align: center;
+            margin-top: 1rem;
+            color: #6b7280;
+            font-size: 0.875rem;
+        }
+        .back-home a {
+            color: #16a34a;
+            text-decoration: none;
+            font-weight: 600;
+        }
+        .back-home a:hover {
+            text-decoration: underline;
+        }
+        /* Alert Styles */
+        .alert {
+            padding: 0.75rem 1rem;
+            border-radius: 0.5rem;
+            margin-bottom: 1rem;
+            font-size: 0.875rem;
+            text-align: center;
+        }
+        .alert-error {
+            background: #fee2e2;
+            color: #991b1b;
+            border: 1px solid #fecaca;
+        }
+        .alert-success {
+            background: #d1fae5;
+            color: #065f46;
+            border: 1px solid #a7f3d0;
+        }
+        .hidden {
+            display: none;
+        }
+
+        .logo {
+        display: flex;          /* Makes items side-by-side */
+        align-items: center;    /* Centers items vertically */
+        justify-content: center;/* Centers the whole block in the card */
+        gap: 15px;              /* Space between logo and text */
+        margin-bottom: 2rem;
+        text-align: left;       /* Aligns text wrapper to the left */
+    }
+
+    .logo-text-wrapper {
+        display: flex;
+        flex-direction: column; /* Keeps H1 and P stacked vertically */
+    }
+
+    .logo h1 {
+        margin: 0;              /* Remove default margins for tighter fit */
+        line-height: 1.1;
+        font-size: 1.75rem;
+    }
+
+    .logo p {
+        margin: 0;
+        font-size: 0.875rem;
+    }
+
+    /* Add/Ensure these are in your <style> tag */
+.hidden {
+    display: none !important;
+}
+
+/* Fix the container layout */
+.login-container {
+    display: flex;
+    flex-direction: column;
+}
+
+/* Ensure the form doesn't squeeze elements */
+#loginForm {
+    width: 100%;
+}
+
+/* Modal overlay fix */
+#forgotPasswordModal {
+    background: rgba(0, 0, 0, 0.7) !important; /* Darker overlay for live visibility */
+    backdrop-filter: blur(4px); /* Modern look */
+}
+    </style>
+</head>
+<body>
+    <div class="login-container">
+        <div class="logo">
+    <img id="userLogo" src="assets/logo.jpeg" alt="NutriStop Logo" style="width: 70px; height: 70px; border-radius: 50%; object-fit: cover; border: 3px solid #f3f4f6; ">
+    <div class="logo-text-wrapper">
+        <h1>NutriStop</h1>
+        <p>Welcome Back</p>
+    </div>
+</div>
+        
+        <div id="alertBox" class="alert hidden"></div>
+        
+        <form id="loginForm">
+    <div class="form-group">
+    <label class="form-label" id="identityLabel">Email or Phone Number</label>
+    <div style="display: flex; gap: 8px;">
+        <!-- <select id="countryCode" class="form-input" style="width: 100px; display: none;">
+            <option value="+1">+1 (US)</option>
+            <option value="+91">+91 (IN)</option>
+            </select> -->
+        <input type="text" class="form-input" id="identifier"  required>
+    </div>
+</div>
+
+    <div id="passwordSection">
+        <div class="form-group">
+            <label class="form-label">Password</label>
+            <div class="password-container">
+                <input type="password" class="form-input" id="password" placeholder="Enter your password" required>
+                <button type="button" class="toggle-password" onclick="togglePassword()">👁️</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="otpSection" class="hidden">
+        <div class="form-group">
+            <label class="form-label">One-Time Password (OTP)</label>
+            <div style="display: flex; gap: 10px;">
+                <input type="text" class="form-input" id="otpInput" placeholder="6-digit code">
+                <button type="button" id="sendOtpBtn" onclick="handleSendOTP()" 
+                        style="white-space: nowrap; padding: 0 12px; border-radius: 8px; border: 1px solid #16a34a; background: white; color: #16a34a; cursor: pointer; font-weight: 500;">
+                    Send OTP
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div style="margin-bottom: 1.5rem; text-align: right;">
+        <a href="#" id="otpToggle" onclick="toggleLoginMethod(event)" style="font-size: 0.875rem; color: #16a34a; text-decoration: none; font-weight: 600;">
+            Use OTP Login instead
+        </a>
+    </div>
+
+    <div id="forgotPasswordModal" class="hidden" style="position: fixed; inset: 0; background: rgba(0,0,0,0.5); display: flex; align-items: center; justify-content: center; z-index: 3000; padding: 1rem;">
+    <div style="background: white; padding: 2rem; border-radius: 1rem; max-width: 400px; width: 100%; box-shadow: 0 20px 25px -5px rgba(0,0,0,0.1);">
+        <h2 style="color: #166534; margin-bottom: 1rem;">Reset Password</h2>
+        <p style="color: #6b7280; font-size: 0.875rem; margin-bottom: 1.5rem;">Enter your email or phone number and we'll send you a link to reset your password.</p>
+        
+        <div class="form-group">
+            <input type="text" id="resetIdentifier" class="form-input" placeholder="Email or Phone">
+        </div>
+        
+        <div style="display: flex; gap: 10px; margin-top: 1.5rem;">
+            <button onclick="handleResetRequest()" class="login-btn" style="flex: 2;">Send Link</button>
+            <button onclick="closeResetModal()" style="flex: 1; background: #f3f4f6; border: none; border-radius: 0.5rem; cursor: pointer; color: #374151;">Cancel</button>
+        </div>
+    </div>
+</div>
+    
+    <button type="submit" class="login-btn" id="loginSubmitBtn">Sign In</button>
+</form>
+        
+        <div class="divider">
+            <span>OR</span>
+        </div>
+        <div class="register-link">
+            Don't have an account? <a href="register.html">Register here</a>
+        </div>
+        <div class="back-home">
+            <a href="index.html">← Back to Home</a>
+        </div>
+    </div>
+
+    <script src="config.js"></script>
+    <script src="script.js"></script>
+    
+   <script>
+    
+let isOtpMode = false;
+
+// Consolidated Logo Loader
+function initializeLogo() {
+    const logoImg = document.getElementById('userLogo');
+    if (logoImg && typeof CONFIG !== 'undefined' && CONFIG.LOGO_URL) {
+        logoImg.src = CONFIG.LOGO_URL;
+        logoImg.onload = () => logoImg.style.display = 'inline-block';
+        logoImg.onerror = () => console.error("Logo failed to load:", CONFIG.LOGO_URL);
+    }
+}
+
+// Detects if input is Email or Phone
+function getIdentifierType(value) {
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    const cleanValue = value.replace(/\D/g, '');
+    const phoneRegex = /^\d{10}$/; 
+
+    if (emailRegex.test(value)) return 'email';
+    if (phoneRegex.test(cleanValue)) return 'phone';
+    return null;
+}
+
+function toggleLoginMethod(e) {
+    e.preventDefault();
+    isOtpMode = !isOtpMode;
+    
+    const pwdSec = document.getElementById('passwordSection');
+    const otpSec = document.getElementById('otpSection');
+    const toggleLink = document.getElementById('otpToggle');
+    
+    pwdSec.classList.toggle('hidden', isOtpMode);
+    otpSec.classList.toggle('hidden', !isOtpMode);
+    
+    toggleLink.textContent = isOtpMode ? "Use Password instead" : "Use OTP Login instead";
+    document.getElementById('password').required = !isOtpMode;
+    document.getElementById('otpInput').required = isOtpMode;
+}
+
+async function handleSendOTP() {
+    const identifier = document.getElementById('identifier').value.trim();
+    const type = getIdentifierType(identifier);
+
+    if (!identifier || type !== 'phone') {
+        return showAlert("Please enter a valid 10-digit phone number.");
+    }
+
+    const cleanPhone = identifier.replace(/\D/g, '');
+    const fullPhone = `91${cleanPhone}`;
+
+    const btn = document.getElementById('sendOtpBtn');
+    btn.textContent = "Sending...";
+    btn.disabled = true;
+
+    try {
+        const res = await fetch(`${API_URL}/auth/request-otp`, { 
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ identifier: fullPhone, type: 'phone' })
+        });
+            
+        if (res.ok) {
+            showAlert(`OTP sent to ${identifier}!`, "success");
+            let timer = 30;
+            const interval = setInterval(() => {
+                btn.textContent = `Wait ${timer}s`;
+                if (timer-- <= 0) {
+                    clearInterval(interval);
+                    btn.textContent = "Send OTP";
+                    btn.disabled = false;
+                }
+            }, 1000);
+        } else {
+            const errData = await res.json();
+            throw new Error(errData.message || "Error sending OTP.");
+        }
+    } catch (err) {
+        showAlert(err.message);
+        btn.disabled = false;
+        btn.textContent = "Send OTP";
+    }
+}
+
+document.getElementById('loginForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    
+    let identifier = document.getElementById('identifier').value.trim();
+    const type = getIdentifierType(identifier);
+    if (!type) return showAlert("Invalid email or phone number.");
+
+    // Formatting for backend
+    if (type === 'phone') {
+        const clean = identifier.replace(/\D/g, '');
+        identifier = `91${clean}`;
+    } else {
+        identifier = identifier.toLowerCase();
+    }
+    
+    const password = document.getElementById('password').value;
+    const otp = document.getElementById('otpInput').value;
+    const remember = document.getElementById('remember').checked;
+
+    const url = isOtpMode ? `${API_URL}/auth/verify-otp` : `${API_URL}/auth/login`;
+    
+    // Construct the payload based on what auth.py expects
+    const bodyData = {
+        identifier: identifier,
+        type: type,
+        [isOtpMode ? 'otp' : 'password']: isOtpMode ? otp : password
+    };
+
+    try {
+        const response = await fetch(url, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(bodyData)
+        });
+
+        const data = await response.json();
+
+        if (!response.ok) throw new Error(data.message || 'Login failed.');
+
+        // 1. Save critical data first
+        localStorage.setItem("nutristop_token", data.token);
+        localStorage.setItem("nutristop_user", JSON.stringify(data.user));
+
+        // 2. Attempt optional data sync (Wishlist) inside its own try/catch
+        try {
+            await fetchUserWishlist();
+        } catch (wishlistErr) {
+            console.warn("Wishlist sync failed, continuing login...");
+        }
+
+        showAlert('Login successful! Redirecting...', 'success');
+
+        // 3. Perform Redirect
+        setTimeout(() => { 
+            if (data.user && data.user.is_admin === true) {
+                window.location.replace('admin/dashboard.html');
+            } else {
+                window.location.replace('index.html');
+            }
+        }, 1000);
+
+    } catch (error) {
+        showAlert(error.message);
+        console.error("Login detail error:", error);
+    }
+});
+
+function togglePassword() {
+    const passwordInput = document.getElementById('password');
+    const toggleBtn = document.querySelector('.toggle-password');
+    const isPwd = passwordInput.type === 'password';
+    passwordInput.type = isPwd ? 'text' : 'password';
+    toggleBtn.textContent = isPwd ? '🙈' : '👁️';
+}
+
+function showAlert(message, type = 'error') {
+    const alertBox = document.getElementById('alertBox');
+    if(!alertBox) return alert(message);
+    alertBox.textContent = message;
+    alertBox.className = `alert alert-${type}`;
+    alertBox.classList.remove('hidden');
+}
+
+async function fetchUserWishlist() {
+    const token = localStorage.getItem('nutristop_token');
+    if (!token) return;
+    try {
+        const response = await fetch(`${API_URL}/wishlist/`, {
+            headers: { 'Authorization': `Bearer ${token}` }
+        });
+        if (response.ok) {
+            const data = await response.json();
+            const ids = data.map(item => item.product_id.toString());
+            localStorage.setItem('nutristop_wishlist', JSON.stringify(ids));
+        }
+    } catch (err) { console.error("Wishlist sync failed"); }
+}
+
+window.addEventListener('DOMContentLoaded', initializeLogo);
+
+// Open/Close Modal functions
+function openResetModal(e) {
+    if(e) {
+        e.preventDefault();
+        e.stopPropagation(); // Prevents the click from bubbling up
+    }
+    const modal = document.getElementById('forgotPasswordModal');
+    const currentInput = document.getElementById('identifier').value;
+    
+    document.getElementById('resetIdentifier').value = currentInput;
+    
+    // Force visibility
+    modal.classList.remove('hidden');
+    modal.style.display = 'flex'; 
+}
+
+function closeResetModal() {
+    const modal = document.getElementById('forgotPasswordModal');
+    modal.classList.add('hidden');
+    modal.style.display = 'none';
+}
+
+// Attach to the link
+document.querySelector('.forgot-link').addEventListener('click', openResetModal);
+
+// Backend Reset Request
+async function handleResetRequest() {
+    const identifier = document.getElementById('resetIdentifier').value.trim();
+    if (!identifier) return alert("Please enter your email or phone.");
+
+    try {
+        const res = await fetch(`${API_URL}/auth/forgot-password`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ identifier })
+        });
+
+        if (res.ok) {
+            showAlert("Reset link sent! Please check your inbox.", "success");
+            closeResetModal();
+        } else {
+            const data = await res.json();
+            alert(data.message || "Failed to send reset link.");
+        }
+    } catch (err) {
+        console.error("Reset error:", err);
+    }
+}
+</script>
+
+</body>
+</html>

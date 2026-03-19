@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Offers - NutriStop Admin</title>
+    <link rel="stylesheet" href="admin-styles.css">
+    <script src="config.js"></script>
+    <script src="admin-common.js"></script>
+    <style>
+        /* Specific styles for the offer cards to match the dashboard's clean look */
+        .offer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+        .offer-edit-card { 
+            background: white; 
+            padding: 1.5rem; 
+            border-radius: 12px; 
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+            border-top: 4px solid #166534;
+        }
+        .form-group { margin-bottom: 1.2rem; }
+        .form-group label { 
+            display: block; 
+            margin-bottom: 0.5rem; 
+            font-weight: 600; 
+            font-size: 0.85rem; 
+            color: #4b5563; 
+        }
+        .form-group input, .form-group select, .form-group textarea {
+            width: 100%; padding: 0.75rem; border: 1px solid #d1d5db; border-radius: 8px; outline: none; transition: border 0.2s;
+        }
+        .form-group input:focus { border-color: #166534; }
+        
+        .btn-update { 
+            width: 100%; background: #166534; color: white; border: none; 
+            padding: 0.8rem; border-radius: 8px; font-weight: 600; cursor: pointer; transition: background 0.2s;
+        }
+        .btn-update:hover { background: #14532d; }
+        
+        .preview-container {
+            background: #f9fafb;
+            padding: 10px;
+            border-radius: 8px;
+            margin-top: 10px;
+            text-align: center;
+            border: 1px dashed #d1d5db;
+        }
+        .preview-img { 
+            max-width: 100%; 
+            height: 120px; 
+            object-fit: cover; 
+            border-radius: 6px; 
+        }
+    </style>
+</head>
+<body>
+    <div class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <h1>🌿 NutriStop</h1>
+        </div>
+        <nav class="sidebar-nav">
+            <a href="/admin/dashboard.html" class="nav-item"><span>🏠</span><span>Dashboard</span></a>
+            <a href="/admin/products.html" class="nav-item"><span>📦</span><span>Products</span></a>
+            <a href="/admin/orders.html" class="nav-item"><span>🛒</span><span>Orders</span></a>
+            <a href="/admin/customers.html" class="nav-item"><span>👥</span><span>Customers</span></a>
+            <a href="/admin/coupons.html" class="nav-item"><span>🎟️</span><span>Coupons</span></a>
+            <a href="/admin/offers.html" class="nav-item active"><span>🔥</span><span>Offers</span></a>
+            <a href="/admin/settings.html" class="nav-item"><span>⚙️</span><span>Settings</span></a>
+            <button class="nav-item logout-btn" id="logoutBtn" style="margin-top: auto;"><span>🚪</span><span>Logout</span></button>
+        </nav>
+    </div>
+
+    <div class="main-content" id="mainContent">
+        <div class="top-bar">
+            <button class="menu-btn" id="menuBtn">☰</button>
+            <div class="user-info">
+                <span id="adminName">Admin User</span>
+                <div class="user-avatar" id="adminAvatar">A</div>
+            </div>
+        </div>
+
+        <div class="page-content">
+            <h2 class="page-title">Manage Home Page Offers</h2>
+            <p style="color: #6b7280; margin-bottom: 2rem;">Edit the promotional banners that users see on the main website.</p>
+
+            <div id="offers-list" class="offer-grid">
+                <p>Loading offer details...</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+    const API_BASE = "http://127.0.0.1:5000/api";
+
+    async function fetchOffers() {
+        try {
+            const res = await fetch(`${API_BASE}/settings/offers`);
+            const offers = await res.json();
+            
+            const list = document.getElementById('offers-list');
+            list.innerHTML = '';
+
+            // This creates exactly 2 slots (as you requested) even if DB has more or less
+            // Adjust to 'offers.forEach' if you want unlimited slots
+            offers.forEach((offer, index) => {
+                const card = document.createElement('div');
+                card.className = 'offer-edit-card';
+                card.innerHTML = `
+                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:15px;">
+                        <h3 style="color:#166534; margin:0;">Slot ${index + 1}: Lower Promo Card</h3>
+                        <span style="font-size:12px; background:#dcfce7; color:#166534; padding:2px 8px; border-radius:10px; font-weight:bold;">Active</span>
+                    </div>
+                    <form onsubmit="updateOffer(event, ${offer.id})">
+                        <div class="form-group">
+                            <label>Badge Text (e.g., "50% OFF")</label>
+                            <input type="text" name="badge_text" value="${offer.badge_text || ''}" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Card Title</label>
+                            <input type="text" name="title" value="${offer.title || ''}" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Short Description</label>
+                            <textarea name="description" rows="2">${offer.description || ''}</textarea>
+                        </div>
+                        <div class="form-group">
+                            <label>Click Action (Category)</label>
+                            <select name="category_slug">
+                                <option value="amla-candy" ${offer.category_slug === 'amla-candy' ? 'selected' : ''}>Amla Candy</option>
+                                <option value="amla-juice" ${offer.category_slug === 'amla-juice' ? 'selected' : ''}>Amla Juice</option>
+                                <option value="amla-murabba" ${offer.category_slug === 'amla-murabba' ? 'selected' : ''}>Amla Murabba</option>
+                                <option value="amla-honey" ${offer.category_slug === 'amla-honey' ? 'selected' : ''}>Amla Honey</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Background Image Path</label>
+                            <input type="text" name="image_url" value="${offer.image_url || ''}" placeholder="assets/promo1.jpg" required>
+                            <div class="preview-container">
+                                <img src="/${offer.image_url}" class="preview-img" onerror="this.src='https://via.placeholder.com/400x150?text=Invalid+Path'">
+                                <p style="font-size:10px; color:gray; margin-top:5px;">Previewing: /${offer.image_url}</p>
+                            </div>
+                        </div>
+                        <button type="submit" class="btn-update">Update Promo Slot ${index + 1}</button>
+                    </form>
+                `;
+                list.appendChild(card);
+            });
+        } catch (err) {
+            console.error("Error loading offers:", err);
+            document.getElementById('offers-list').innerHTML = '<p style="color:red;">Failed to load offers. Is the backend running?</p>';
+        }
+    }
+
+    async function updateOffer(event, id) {
+        event.preventDefault();
+        const formData = new FormData(event.target);
+        const data = Object.fromEntries(formData.entries());
+        data.id = id;
+
+        const token = localStorage.getItem('token'); 
+
+        try {
+            const res = await fetch(`${API_BASE}/admin/offers`, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'Authorization': `Bearer ${token}`
+                },
+                body: JSON.stringify(data)
+            });
+
+            if (res.ok) {
+                alert('Successfully updated! Refresh your homepage to see the change.');
+                fetchOffers();
+            } else if (res.status === 401) {
+                alert('Session expired. Please log in again.');
+                window.location.href = '/admin';
+            } else {
+                alert('Update failed (Status: ' + res.status + ')');
+            }
+        } catch (err) {
+            console.error("Update error:", err);
+            alert('Connection Error: Could not reach server.');
+        }
+    }
+
+    document.addEventListener('DOMContentLoaded', fetchOffers);
+</script>
+</body>
+</html>

@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shop All Products - NutriStop</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <script src="config.js"></script>
+    <style>
+        :root {
+            --color-light-green: #C8E6C9;
+            --color-pastel-green: #A5D6A7;
+            --color-dark-green: #388E3C;
+            --color-white: #FFFFFF;
+            --color-text-dark: #333333;
+            --color-shadow: rgba(0, 0, 0, 0.1);
+            --border-radius-base: 8px;
+            --transition-speed: 0.3s;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            line-height: 1.6;
+            color: var(--color-text-dark);
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+        }
+        .main-header {
+            background-color: var(--color-white);
+            box-shadow: 0 2px 8px var(--color-shadow);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 20px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        .logo a {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--color-dark-green);
+            text-transform: uppercase;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        
+        .main-nav ul { list-style: none; display: flex; gap: 30px; }
+        .main-nav a {
+            font-weight: 500;
+            text-decoration: none;
+            color: var(--color-text-dark);
+            transition: color 0.3s;
+        }
+        .main-nav a.active { color: var(--color-dark-green); border-bottom: 2px solid var(--color-dark-green); }
+
+        /* Auth UI Styling */
+        .nav-icons { display: flex; align-items: center; gap: 20px; }
+        .user-icon { text-decoration: none; color: var(--color-text-dark); font-weight: 500; }
+        .user-menu-wrapper { position: relative; cursor: pointer; }
+        .user-dropdown {
+            display: none;
+            position: absolute;
+            right: 0;
+            top: 100%;
+            background: white;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            border-radius: 8px;
+            width: 150px;
+            padding: 10px;
+            z-index: 100;
+        }
+        .user-menu-wrapper:hover .user-dropdown { display: block; }
+        .user-dropdown a { display: block; padding: 8px; text-decoration: none; color: #333; font-size: 0.9rem; }
+        .user-dropdown hr { margin: 5px 0; border: 0; border-top: 1px solid #eee; }
+        
+        /* Grid and Sidebar */
+        .shop-layout { 
+        display: flex; 
+        gap: 30px; 
+        align-items: flex-start; 
+        max-width: 1400px; 
+        margin: 30px auto; 
+    }
+
+    .category-list li:nth-child(5), 
+.category-list li:nth-child(9) {
+    margin-top: 15px;
+    padding-top: 10px;
+    border-top: 1px solid #eee;
+}
+
+    /* --- TOP FILTER BAR STYLING --- */
+.filter-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: white;
+    padding: 15px 25px;
+    border-radius: 12px;
+    margin-bottom: 25px;
+    box-shadow: 0 4px 6px -1px var(--color-shadow);
+    border: 1px solid #edf2f7;
+}
+
+.product-count {
+    font-size: 0.95rem;
+    font-weight: 500;
+    color: #64748b; /* Slate gray */
+}
+
+#product-count {
+    color: var(--color-dark-green);
+    font-weight: 700;
+}
+
+.sort-select {
+    padding: 10px 35px 10px 15px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: var(--color-text-dark);
+    background-color: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    cursor: pointer;
+    outline: none;
+    transition: all 0.3s ease;
+    appearance: none; /* Removes default arrow */
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%23475569'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M19 9l-7 7-7-7'%3E%3C/path%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 12px center;
+    background-size: 16px;
+}
+
+.sort-select:hover {
+    border-color: var(--color-pastel-green);
+    background-color: #ffffff;
+}
+
+.sort-select:focus {
+    border-color: var(--color-dark-green);
+    box-shadow: 0 0 0 3px rgba(56, 142, 60, 0.1);
+}
+
+/* Page Header improvements */
+.page-header {
+    text-align: center;
+    padding: 40px 0 20px 0;
+}
+
+.page-header h1 {
+    font-size: 2.2rem;
+    color: var(--color-dark-green);
+    margin-bottom: 5px;
+}
+
+.page-header p {
+    color: #666;
+    font-size: 1.1rem;
+}
+
+    /* 2. ADD THIS: This makes the grid container actually use a grid */
+    .product-grid { 
+        display: grid !important; 
+        grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)) !important; 
+        gap: 25px !important; 
+        width: 100%; 
+    }
+
+    /* 3. ADD THIS: This ensures the product section fills the space next to the sidebar */
+    .product-grid-section {
+        flex: 1;
+        width: 100%;
+    }
+        .sidebar { width: 250px; background: white; padding: 20px; border-radius: 12px; box-shadow: 0 4px 10px rgba(0,0,0,0.05); }
+        .category-list { list-style: none; margin-top: 15px; }
+        .category-list a { 
+            display: block; padding: 10px; text-decoration: none; color: #555; 
+            border-radius: 5px; margin-bottom: 5px; transition: 0.3s;
+        }
+        .category-list a:hover, .category-list a.active { background: var(--color-light-green); color: var(--color-dark-green); }
+        
+        
+        /* Cart Badge */
+        .cart-icon { position: relative; font-size: 1.4rem; text-decoration: none; }
+        .cart-count {
+            position: absolute; top: -5px; right: -10px;
+            background: var(--color-dark-green); color: white;
+            font-size: 0.7rem; padding: 2px 6px; border-radius: 50%;
+        }
+
+        /* --- QUANTITY BAR FIX --- */
+.qty-controls {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #f3f4f6; /* Light gray background */
+    border-radius: 6px;
+    padding: 2px;
+    width: fit-content;
+    margin: 10px auto; /* Centers the small bar */
+    border: 1px solid #e5e7eb;
+}
+
+.qty-controls button {
+    width: 28px;
+    height: 28px;
+    border: none;
+    background: white;
+    color: var(--color-dark-green);
+    font-weight: bold;
+    font-size: 1.1rem;
+    cursor: pointer;
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.2s;
+}
+
+.qty-controls button:hover {
+    background: var(--color-light-green);
+}
+
+.qty-controls input {
+    width: 35px; /* Narrower width for the number */
+    border: none;
+    background: transparent;
+    text-align: center;
+    font-weight: 700;
+    font-size: 0.9rem;
+    color: #333;
+    outline: none;
+    -moz-appearance: textfield; /* Removes spin arrows in Firefox */
+}
+
+/* Removes spin arrows in Chrome/Safari */
+.qty-controls input::-webkit-outer-spin-button,
+.qty-controls input::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+/* Wishlist Heart Button on Shop Page */
+/* Update your existing .wishlist-btn and add the .active state */
+.wishlist-btn {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: white;
+    border: none;
+    color: #ccc; /* Default gray */
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+    z-index: 20; /* INCREASE THIS to be above the <a> tag */
+    transition: all 0.3s ease;
+}
+
+/* This is what was missing! */
+.wishlist-btn.active i {
+    color: #e74c3c !important; /* Force red color */
+    font-weight: 900; /* Makes FontAwesome heart solid */
+}
+
+.product-image-container a {
+    display: block;
+    z-index: 1;
+}
+
+.wishlist-btn {
+    pointer-events: auto; /* Ensures button is clickable */
+}
+
+.wishlist-btn:hover {
+    transform: scale(1.1);
+    background-color: #f8f8f8;
+}
+
+/* Container for the image slider */
+.product-image-container {
+    width: 100%;
+    height: 200px;
+    overflow: hidden;
+    position: relative;
+    border-radius: var(--border-radius-base);
+    background: #f9f9f9;
+}
+
+/* The actual sliding image */
+.product-card-img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    transition: opacity 0.5s ease-in-out;
+    position: absolute;
+    top: 0;
+    left: 0;
+}
+
+/* Hide images that aren't active */
+.product-card-img.hidden {
+    opacity: 0;
+    pointer-events: none;
+}
+
+/* Adjusting the Action Buttons to accommodate the new bar */
+.product-actions {
+    display: flex;
+    gap: 8px;
+    margin-top: 10px;
+}
+
+.add-to-cart-btn, .btn-buy-now {
+    flex: 1;
+    padding: 10px 5px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    border-radius: 6px;
+    cursor: pointer;
+    border: none;
+    transition: 0.3s;
+}
+
+.add-to-cart-btn {
+    background: var(--color-light-green);
+    color: var(--color-dark-green);
+}
+
+.btn-buy-now {
+    background: var(--color-dark-green);
+    color: white;
+}
+
+/* Responsive Category Sidebar */
+@media (max-width: 768px) {
+    .shop-layout {
+        flex-direction: column; /* Stack sidebar on top of products */
+        gap: 15px;
+        margin: 15px auto;
+    }
+
+    .sidebar {
+        width: 100%; /* Full width on mobile */
+        padding: 10px;
+        position: sticky;
+        top: 70px; /* Sticks below your main header */
+        z-index: 10;
+        background: #fff;
+    }
+
+    .sidebar h3 {
+        font-size: 1rem;
+        margin-bottom: 10px;
+        text-align: center;
+    }
+
+    .category-list {
+        display: flex; /* Horizontal layout */
+        overflow-x: auto; /* Enable side scrolling */
+        gap: 10px;
+        padding-bottom: 10px;
+        white-space: nowrap; /* Prevent text wrapping */
+        -webkit-overflow-scrolling: touch;
+    }
+
+    /* Hide scrollbar for a cleaner look */
+    .category-list::-webkit-scrollbar {
+        display: none;
+    }
+
+    .category-list li {
+        margin: 0;
+    }
+
+    .category-list a {
+        padding: 8px 15px;
+        font-size: 0.85rem;
+        border: 1px solid var(--color-light-green);
+        display: inline-block;
+    }
+}
+
+       /* Fix for Footer link visibility */
+.main-footer {
+    background: var(--color-dark-green);
+    color: white;
+    padding: 30px 0; /* Adjusted padding */
+    text-align: center;
+    margin-top: 50px;
+}
+
+.main-footer p {
+    color: #ffffff; /* Forces text to be white */
+    margin: 0;
+    font-size: 0.95rem;
+}
+
+.main-footer a {
+    color: var(--color-light-green) !important; /* Forces a light green that stands out */
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.main-footer a:hover {
+    color: #ffffff !important;
+    text-decoration: underline;
+}
+
+.main-footer b {
+    color: inherit; /* Ensures the bold text is the same color as the link */
+}
+    </style>
+</head>
+<body id="shop-page">
+    <header class="main-header">
+        <div class="header-content">
+            <div class="logo">
+                <a href="index.html">
+                    <img src="assets/logo.jpeg" alt="NutriStop Logo" class="logo-img"> 
+                    NutriStop
+                </a>
+            </div>
+            <nav class="main-nav">
+    <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="shop.html" class="active">Shop</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="blog.html">Blog</a></li>
+        <li><a href="contact.html">Contact</a></li>
+    </ul>
+</nav>
+            <div class="nav-icons">
+    <a href="login.html" class="user-icon" id="login-link">👤 Login</a>
+    <a href="register.html" class="user-icon" id="register-link">👤 Register</a>
+
+    <div class="user-menu-wrapper" id="user-account-wrapper" style="display: none;">
+        <a href="#" class="user-icon" id="user-account">
+            👤 <span id="username-display">Account</span>
+        </a>
+        <div class="user-dropdown">
+            <a href="profile.html">My Profile</a>
+            <a href="wishlist.html">❤️ My Wishlist</a> <a href="my-orders.html">My Orders</a>
+            <hr>
+            <a href="#" id="logout-link">Logout</a>
+        </div>
+    </div>
+
+    <a href="cart.html" class="cart-icon"><i class="fas fa-shopping-cart"></i>  <span class="cart-count">0</span></a>
+    <button class="menu-toggle">☰</button>
+</div>
+        </div>
+    </header>
+
+    <main class="container">
+        <div class="page-header">
+            <h1>Premium Amla Products</h1>
+            <p>100% Organic & Pure Indian Gooseberry range</p>
+        </div>
+        
+        <div class="shop-layout">
+            <aside class="sidebar">
+    <h3>Browse Categories</h3>
+    <ul class="category-list">
+        <li><a href="#" class="active" data-category="all">All</a></li>
+        <li><a href="#" data-category="Amla Juice">Amla Juice</a></li>
+        <li><a href="#" data-category="Amla Murabba">Amla Murabba</a></li>
+        <li><a href="#" data-category="Amla Candy">Amla Candies</a></li>
+        <li><a href="#" data-category="Amla Supari">Amla Supari</a></li>
+        <li><a href="#" data-category="Rose Gulkand">Rose Gulkand</a></li>
+        <li><a href="#" data-category="Kesar Elaichi Gulkand">Kesar Gulkand</a></li>
+        <li><a href="#" data-category="Paan Gulkand">Paan Gulkand</a></li>
+        <li><a href="#" data-category="Honey Gulkand">Honey Gulkand</a></li>
+    </ul>
+</aside>
+
+            <section class="product-grid-section">
+                <div class="filter-bar">
+                    <div class="product-count">Showing <span id="product-count">0</span> products</div>
+                    <select class="sort-select" id="sort-select">
+                        <option value="featured">Sort by Featured</option>
+                        <option value="price-asc">Price: Low to High</option>
+                        <option value="price-desc">Price: High to Low</option>
+                    </select>
+                </div>
+                <div class="product-grid" id="product-grid">
+                    </div>
+            </section>
+        </div>
+    </main>
+
+    <footer class="main-footer">
+        <p>&copy; 2025 NutriStop. All rights reserved.| Design and developed by <a href="https://indzone.in/"><b>Indzone.</b></a></p>
+    </footer>
+    
+    <script src="shopScript.js"></script>
+</body>
+</html>
